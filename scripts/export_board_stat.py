@@ -77,7 +77,7 @@ def today_stats(boards: list, px_map: dict, zt_codes: set) -> dict:
         if not chgs:
             continue
         out[b["code"]] = {
-            "n": b["n"], "cov": cov, "lim": lim, "up": up, "dn": dn,
+            "n": b["n"], "cov": cov, "lim": (lim if zt_codes else None), "up": up, "dn": dn,
             "avg": round(sum(chgs) / len(chgs), 2),
         }
     return out
@@ -125,8 +125,13 @@ def main() -> int:
         return 1
 
     px_map = px.get("px") or {}
-    zt_codes = {r["code"] for r in (limits.get("zt") or []) if r.get("code")}
     day = day_of(px, limits)
+    # 涨停名单的日期必须和行情日一致：东财偶发握手超时会退到上一个交易日，
+    # 那种情况下宁可不写「今日涨停家数」，也不能把昨天的涨停算到今天头上。
+    lim_day = str(limits.get("date") or "")
+    zt_codes = ({r["code"] for r in (limits.get("zt") or []) if r.get("code")}
+                if lim_day == day else set())
+    lim_note = "" if lim_day == day else (f"（涨停池日期 {lim_day or '缺失'}，与行情日 {day} 不一致，本次不统计涨停家数）")
 
     dates = list(prev.get("dates") or [])
     series = {k: list(v.get("series") or []) for k, v in (prev.get("boards") or {}).items()}
@@ -173,8 +178,9 @@ def main() -> int:
         }
 
     doc = {
-        "_source": SRC,
+        "_source": SRC + lim_note,
         "updated": day,
+        "limits_date": lim_day,
         "at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
         "days_n": len(dates),
         "min_members": MIN_MEMBERS,

@@ -158,6 +158,12 @@ jobs:
         timeout-minutes: 3
         run: python scripts/export_board_stat.py --boards out/boards.json --px out/px.json --limits out/limits.json --hist out/board-hist.json --out out/board-hist.json
 
+      # 可选增强：券商研报客观汇总（东财研报公开接口），供个股页「机构观点」用
+      - name: 导出研报汇总（可选）
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/export_reports.py --out out/reports.json --days 120
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -233,6 +239,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/export_board_stat.py --boards out/boards.json --px out/px.json --limits out/limits.json --hist out/board-hist.json --out out/board-hist.json
+
+      # 可选增强：券商研报客观汇总（东财研报公开接口），供个股页「机构观点」用
+      - name: 导出研报汇总（可选）
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python scripts/export_reports.py --out out/reports.json --days 120
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh

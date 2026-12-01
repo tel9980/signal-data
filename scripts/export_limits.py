@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -41,31 +42,42 @@ def opener():
     return OPENER
 
 
-def fetch_pool(api: str, day: str) -> list:
+def fetch_pool(api: str, day: str, retry: int = 4) -> list:
+    """同一天多试几次：东财偶发 SSL 握手超时，单次失败不代表当天没有数据。"""
     url = (f"{api}?ut={ZT_UT}&dpt=wz.ztzt&Pageindex=0&pagesize=600"
            f"&sort=fbt%3Aasc&date={day}")
-    try:
-        req = urllib.request.Request(url, headers={
-            "User-Agent": UA, "Referer": "https://quote.eastmoney.com/"})
-        with opener().open(req, timeout=25) as resp:
-            obj = json.loads(resp.read().decode("utf-8", "ignore"))
-    except Exception as e:
-        log(f"  ! {api.split('/')[-1]} {day} 失败：{str(e)[:60]}")
-        return []
-    return ((obj.get("data") or {}).get("pool") or [])
+    err = ""
+    for attempt in range(retry):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA, "Referer": "https://quote.eastmoney.com/"})
+            with opener().open(req, timeout=25) as resp:
+                obj = json.loads(resp.read().decode("utf-8", "ignore"))
+            return ((obj.get("data") or {}).get("pool") or [])
+        except Exception as e:
+            err = f"{type(e).__name__}: {str(e)[:50]}"
+            if attempt < retry - 1:
+                time.sleep(2 + 2 * attempt)
+    log(f"  ! {api.split('/')[-1]} {day} 试 {retry} 次仍失败（{err}）")
+    return []
 
 
-def pick_day(n_back: int = 6) -> tuple[str, list, list]:
-    """从今天往前找第一个有涨停数据的交易日（非交易日/开盘前会返回空）。"""
-    d = datetime.now(TZ).date()
+def pick_day(n_back: int = 6) -> tuple[str, list, list, str]:
+    """从今天往前找第一个有涨停数据的交易日（非交易日/开盘前会返回空）。
+
+    返回 (日期, 涨停池, 跌停池, 请求日)；日期 != 请求日 说明今天没取到、退到了更早的交易日，
+    调用方必须把这件事标出来，不能拿旧数据当今天用。
+    """
+    want = datetime.now(TZ).date()
+    d = want
     for _ in range(n_back):
         if d.weekday() < 5:
             zt = fetch_pool(ZT_API, f"{d:%Y%m%d}")
             if zt:
                 dt = fetch_pool(DT_API, f"{d:%Y%m%d}")
-                return d.isoformat(), zt, dt
+                return d.isoformat(), zt, dt, want.isoformat()
         d -= timedelta(days=1)
-    return "", [], []
+    return "", [], [], want.isoformat()
 
 
 def slim(x: dict) -> dict:
@@ -87,7 +99,7 @@ def main() -> int:
     ap.add_argument("--out", default="out/limits.json")
     args = ap.parse_args()
 
-    day, zt, dt = pick_day()
+    day, zt, dt, want = pick_day()
     if not day:
         log("[x] 近 6 个工作日的涨停池都为空，不覆盖旧文件")
         return 1
@@ -99,6 +111,8 @@ def main() -> int:
     data = {
         "_source": SRC,
         "date": day,
+        "requested": want,
+        "stale": day != want,
         "at": datetime.now(TZ).strftime("%Y-%m-%d %H:%M"),
         "zt_total": len(rows_zt),
         "dt_total": len(rows_dt),
