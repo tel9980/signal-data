@@ -135,6 +135,11 @@ jobs:
         continue-on-error: true
         run: python scripts/export_research.py --out out/research.json --top 30
 
+      # 可选增强：东财 F10 板块成分（每只票所属板块），供题材页的「东财板块」与个股「所属板块」用
+      - name: 导出板块成分（可选）
+        continue-on-error: true
+        run: python scripts/export_boards.py --out out/boards.json
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -187,6 +192,11 @@ jobs:
       - name: 重建研究榜（可选）
         continue-on-error: true
         run: python scripts/export_research.py --out out/research.json --top 30
+
+      # 可选增强：东财 F10 板块成分（每只票所属板块），供题材页的「东财板块」与个股「所属板块」用
+      - name: 导出板块成分（可选）
+        continue-on-error: true
+        run: python scripts/export_boards.py --out out/boards.json
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
