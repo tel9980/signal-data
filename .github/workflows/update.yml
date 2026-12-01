@@ -146,6 +146,18 @@ jobs:
         timeout-minutes: 6
         run: python scripts/export_boards.py --out out/boards.json
 
+      # 可选增强：当日涨停/跌停池（东财行情中心公开接口），供题材页算板块涨停家数
+      - name: 导出涨停池（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/export_limits.py --out out/limits.json
+
+      # 可选增强：板块每日快照（自己攒历史，攒够才有 5/10/20 日涨跌）
+      - name: 更新板块快照（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/export_board_stat.py --boards out/boards.json --px out/px.json --limits out/limits.json --hist out/board-hist.json --out out/board-hist.json
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -209,6 +221,18 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python scripts/export_boards.py --out out/boards.json
+
+      # 可选增强：当日涨停/跌停池（东财行情中心公开接口），供题材页算板块涨停家数
+      - name: 导出涨停池（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/export_limits.py --out out/limits.json
+
+      # 可选增强：板块每日快照（自己攒历史，攒够才有 5/10/20 日涨跌）
+      - name: 更新板块快照（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/export_board_stat.py --boards out/boards.json --px out/px.json --limits out/limits.json --hist out/board-hist.json --out out/board-hist.json
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
