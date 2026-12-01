@@ -46,7 +46,7 @@ jobs:
     needs: guard
     if: needs.guard.outputs.go == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
@@ -82,7 +82,7 @@ jobs:
     # 注意必须带 always()，否则依赖 job 失败时 GitHub 会直接 skip 掉这个 job。
     if: always() && needs.shard.result == 'success' && (needs.guard.outputs.go == 'true' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -115,29 +115,35 @@ jobs:
       # 可选增强：东财龙虎榜席位统计（原上游注销后自建重算，失败不影响主管线）
       - name: 重建龙虎榜席位（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_seats.py --out out/seats.json --days 180
 
       # 可选增强：东财十大流通股东外资池（原上游注销后自建重算，失败不影响主管线）
       - name: 重建机构持仓池（可选）
         continue-on-error: true
+        timeout-minutes: 6
         run: python scripts/export_pool.py --out out/pool.json --out-state out/state-holders.json --quarters 4 --px out/px.json
       - name: 重建公告事件（可选）
         continue-on-error: true
-        run: python scripts/export_events.py --out out/events.json --days 90
+        timeout-minutes: 8
+        run: python scripts/export_events.py --out out/events.json --reuse out/events.json --days 90 --days 90
 
       # 可选增强：东财财报三项 + 中登质押重建排雷底稿 risk0..9（原上游注销后自建重算）
       - name: 重建排雷底稿（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_risk.py --out-dir out
 
       # 可选增强：按规则重算研究榜（依赖 pool/state-holders/events/seats/px + 东财涨停池与解禁表）
       - name: 重建研究榜（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_research.py --out out/research.json --top 30
 
       # 可选增强：东财 F10 板块成分（每只票所属板块），供题材页的「东财板块」与个股「所属板块」用
       - name: 导出板块成分（可选）
         continue-on-error: true
+        timeout-minutes: 6
         run: python scripts/export_boards.py --out out/boards.json
 
       - name: Commit (rolling)
@@ -149,7 +155,7 @@ jobs:
     needs: [guard, shard]
     if: always() && needs.shard.result == 'failure' && needs.guard.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -174,28 +180,34 @@ jobs:
 
       - name: 重建龙虎榜席位（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_seats.py --out out/seats.json --days 180
 
       - name: 重建机构持仓池（可选）
         continue-on-error: true
+        timeout-minutes: 6
         run: python scripts/export_pool.py --out out/pool.json --out-state out/state-holders.json --quarters 4 --px out/px.json
       - name: 重建公告事件（可选）
         continue-on-error: true
-        run: python scripts/export_events.py --out out/events.json --days 90
+        timeout-minutes: 8
+        run: python scripts/export_events.py --out out/events.json --reuse out/events.json --days 90 --days 90
 
       # 可选增强：东财财报三项 + 中登质押重建排雷底稿 risk0..9（原上游注销后自建重算）
       - name: 重建排雷底稿（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_risk.py --out-dir out
 
       # 可选增强：按规则重算研究榜（依赖 pool/state-holders/events/seats/px + 东财涨停池与解禁表）
       - name: 重建研究榜（可选）
         continue-on-error: true
+        timeout-minutes: 5
         run: python scripts/export_research.py --out out/research.json --top 30
 
       # 可选增强：东财 F10 板块成分（每只票所属板块），供题材页的「东财板块」与个股「所属板块」用
       - name: 导出板块成分（可选）
         continue-on-error: true
+        timeout-minutes: 6
         run: python scripts/export_boards.py --out out/boards.json
 
       - name: Commit (rolling)

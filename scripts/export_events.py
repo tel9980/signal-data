@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import ssl
 import sys
@@ -95,7 +96,8 @@ def trading_days(start: date, end: date) -> list:
     return out
 
 
-def build(days: list, opener) -> dict:
+def build(days: list, opener, reused=None) -> dict:
+    reused = reused or {}       # {code: [entry]}，上一版 events.json 里落在窗口内的条目，直接复用不重拉
     tasks = []
     for day in days:
         first, total = fetch_page(day, 1, opener)
@@ -103,7 +105,7 @@ def build(days: list, opener) -> dict:
         log(f"[*] {day}：{total} 条，{(total + 99) // 100} 页")
     jobs = [(day, p) for day, first, pages in tasks for p in range(2, pages + 1)]
     if jobs:
-        with ThreadPoolExecutor(max_workers=8) as ex:
+        with ThreadPoolExecutor(max_workers=12) as ex:
             rest = list(ex.map(lambda t: fetch_page(t[0], t[1], opener)[0], jobs))
     else:
         rest = []
@@ -112,6 +114,8 @@ def build(days: list, opener) -> dict:
         rest_by_day[day].extend(rows)
 
     ev = defaultdict(list)
+    for code, items in reused.items():
+        ev[code].extend(items)
     kinds = Counter()
     total = 0
     for day, first, pages in tasks:
@@ -133,13 +137,19 @@ def build(days: list, opener) -> dict:
                     "title": title,
                 })
                 kinds[kind] += 1
+    for items in ev.values():
+        for e in items:
+            kinds[e.get("kind") or "其他"] += 1
+    span = sorted({e["date"] for items in ev.values() for e in items})
     out = {
         "_source": SOURCE_NOTE,
         "updated": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d"),
-        "from": days[0] if days else "", "to": days[-1] if days else "",
-        "total": total,
+        "from": span[0] if span else "", "to": span[-1] if span else "",
+        "total": sum(len(v) for v in ev.values()),
+        "raw_rows": total,
+        "fetched_days": len(days),
         "kinds": dict(kinds),
-        "ev": {k: sorted(v, key=lambda x: x["date"], reverse=True) for k, v in ev.items()},
+        "ev": {k: sorted(v, key=lambda x: x["date"], reverse=True) for k, v in ev.items() if v},
     }
     return out
 
@@ -149,6 +159,7 @@ def main() -> int:
     ap.add_argument("--out", default="out/events.json")
     ap.add_argument("--days", type=int, default=90)
     ap.add_argument("--end", default="")
+    ap.add_argument("--reuse", default="")
     args = ap.parse_args()
     now = datetime.now(timezone(timedelta(hours=8))).date()
     end = date.fromisoformat(args.end) if args.end else now
@@ -157,15 +168,35 @@ def main() -> int:
     if not days:
         log("[!] 没有可拉取的交易日")
         return 1
-    log(f"[*] 拉取 {days[0]} ~ {days[-1]} 共 {len(days)} 个交易日")
-    out = build(days, make_opener())
+    window = set(days)
+
+    # 增量：上一版已经有了的交易日直接复用，只拉真正缺的（避免每天重扫 90 天把 CI 拖爆）
+    reused, have_days = {}, set()
+    if args.reuse and os.path.exists(args.reuse):
+        try:
+            prev = json.load(open(args.reuse, encoding="utf-8"))
+            for code, items in (prev.get("ev") or {}).items():
+                keep = [e for e in items if str(e.get("date") or "")[:10] in window]
+                if keep:
+                    reused[code] = keep
+                    have_days.update(str(e["date"])[:10] for e in keep)
+        except Exception as exc:
+            log(f"[!] 读上一版失败，改为全量重拉：{type(exc).__name__}: {exc}")
+            reused, have_days = {}, set()
+    todo = [d for d in days if d not in have_days]
+    log(f"[*] 窗口 {days[0]} ~ {days[-1]} 共 {len(days)} 个交易日；已覆盖 {len(have_days)} 天，"
+        f"本次只拉 {len(todo)} 天")
+    if not todo and reused:
+        log("[*] 没有新交易日，直接沿用上一版（不重写文件）")
+        return 0
+    out = build(todo, make_opener(), reused)
     if not out["ev"]:
         log("[!] 没有命中任何事件公告，拒绝覆盖输出")
         return 1
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
-    log(f"[+] 已写出 {args.out}：{len(out['ev'])} 只 / {sum(out['kinds'].values())} 条事件 / "
-        f"扫描公告 {out['total']} 条 / 分类 {out['kinds']}")
+    log(f"[+] 已写出 {args.out}：{len(out['ev'])} 只 / {out['total']} 条事件 / "
+        f"本次扫描公告 {out['raw_rows']} 条 / 分类 {out['kinds']}")
     return 0
 
 
