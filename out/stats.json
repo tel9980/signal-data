@@ -1,9 +1,9 @@
 {
- "generated_at_utc": "2026-12-01T12:48:34+00:00",
+ "generated_at_utc": "2026-12-01T13:40:04+00:00",
  "eltdx_version": "3.3.5",
  "mode": "merge",
  "shards": 3,
- "at": "2026-12-01 20:44",
+ "at": "2026-12-01 21:35",
  "markets": [
   "bj",
   "sh",
@@ -29,5 +29,5 @@
   "ok": true,
   "reason": "ok"
  },
- "duration_s": 38.0
+ "duration_s": 31.7
 }
