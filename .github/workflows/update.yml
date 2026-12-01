@@ -117,6 +117,14 @@ jobs:
         continue-on-error: true
         run: python scripts/export_seats.py --out out/seats.json --days 180
 
+      # 可选增强：东财十大流通股东外资池（原上游注销后自建重算，失败不影响主管线）
+      - name: 重建机构持仓池（可选）
+        continue-on-error: true
+        run: python scripts/export_pool.py --out out/pool.json --quarters 4 --px out/px.json
+      - name: 重建公告事件（可选）
+        continue-on-error: true
+        run: python scripts/export_events.py --out out/events.json --days 90
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -152,6 +160,13 @@ jobs:
       - name: 重建龙虎榜席位（可选）
         continue-on-error: true
         run: python scripts/export_seats.py --out out/seats.json --days 180
+
+      - name: 重建机构持仓池（可选）
+        continue-on-error: true
+        run: python scripts/export_pool.py --out out/pool.json --quarters 4 --px out/px.json
+      - name: 重建公告事件（可选）
+        continue-on-error: true
+        run: python scripts/export_events.py --out out/events.json --days 90
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
