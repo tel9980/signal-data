@@ -47,6 +47,8 @@ FOREIGN = {
     "美林": ("MERRILL", "美林"),
     "法兴": ("法国兴业", "SOCIETE GENERALE"),
 }
+STATE_KW = ("国有资产监督管理", "国资委", "国资运营", "国资投资", "国资控股",
+            "国有资本", "国有资产投资", "国有资产经营", "国资集团", "国资经营")
 SOURCE_NOTE = ("东方财富公开数据 RPT_F10_EH_FREEHOLDERS 重建；外资席位按股东名称关键词归类；"
                "估算成本=季末持仓市值/持股数（季末参考价，非真实建仓成本）；"
                "现价来自自建行情；口径与原上游 zentaox 不同，仅作客观事实展示，不构成投资建议。")
@@ -71,12 +73,13 @@ def make_opener(ctx):
     )
 
 
-def fetch_page(end_date: str, page: int, size: int, opener, retry: int = 3) -> tuple:
+def fetch_page(end_date: str, page: int, size: int, opener, retry: int = 3,
+               sort_dir: str = "1") -> tuple:
     params = {
         "reportName": REPORT, "columns": COLS,
         "filter": f"(END_DATE='{end_date}')",
         "pageNumber": str(page), "pageSize": str(size),
-        "sortColumns": "SECURITY_CODE,HOLDER_RANK", "sortTypes": "1,1",
+        "sortColumns": "SECURITY_CODE,HOLDER_RANK", "sortTypes": f"{sort_dir},{sort_dir}",
         "source": "WEB", "client": "WEB",
     }
     url = API + "?" + urllib.parse.urlencode(params)
@@ -153,25 +156,53 @@ def load_px(path: str):
         return {}, ""
 
 
-def build(quarters: list, px: dict, px_at: str, min_ratio: float) -> dict:
+def build(quarters: list, px: dict, px_at: str, min_ratio: float) -> tuple:
     ctx = make_ctx()
     opener = make_opener(ctx)
     rows = []
+    state_rows = []
     for q in quarters:
-        first, pages = fetch_page(q, 1, 500, opener)
-        if not pages:
-            log(f"[!] {q} 无法取到页数，跳过")
-            continue
-        log(f"[*] {q}：{pages} 页，并发拉取…")
-        all_rows = list(first)
-        if pages > 1:
-            with ThreadPoolExecutor(max_workers=8) as ex:
-                for part, _ in ex.map(lambda p: fetch_page(q, p, 500, opener), range(2, pages + 1)):
-                    all_rows.extend(part)
+        # 该报表单次查询最多只能翻到第 100 页（50000 行），而全市场约 56500 行；
+        # 分别按代码升序和降序各翻 100 页，取并集才能覆盖全部股票。
+        merged = {}
+        for sort_dir in ("1", "-1"):
+            first, pages = fetch_page(q, 1, 500, opener, sort_dir=sort_dir)
+            if not pages:
+                log(f"[!] {q} 排序 {sort_dir} 无法取到页数，跳过")
+                continue
+            log(f"[*] {q} 排序 {sort_dir}：{pages} 页（上限 100），并发拉取…")
+            got = list(first)
+            if pages > 1:
+                with ThreadPoolExecutor(max_workers=8) as ex:
+                    for part, _ in ex.map(
+                            lambda p: fetch_page(q, p, 500, opener, sort_dir=sort_dir),
+                            range(2, pages + 1)):
+                        got.extend(part)
+            for r in got:
+                merged[(str(r.get("SECURITY_CODE") or ""), str(r.get("HOLDER_NAME") or ""),
+                        int(r.get("HOLDER_RANK") or 0))] = r
+        all_rows = list(merged.values())
+        log(f"    去重后 {len(all_rows)} 行")
         hit = 0
         for r in all_rows:
             holder = classify(r.get("HOLDER_NAME"))
             if not holder:
+                raw_name = str(r.get("HOLDER_NAME") or "")
+                if any(k in raw_name for k in STATE_KW):
+                    scode = str(r.get("SECURITY_CODE") or "")
+                    try:
+                        sratio = round(float(r.get("FREE_HOLDNUM_RATIO") or 0), 2)
+                    except (ValueError, TypeError):
+                        sratio = 0.0
+                    state_rows.append({
+                        "code": scode,
+                        "name": str(r.get("SECURITY_NAME_ABBR") or ""),
+                        "q": str(r.get("END_DATE") or q)[:10],
+                        "holder": raw_name,
+                        "rank": int(r.get("HOLDER_RANK") or 0),
+                        "ratio": sratio,
+                        "chg": norm_chg(r.get("HOLD_NUM_CHANGE"), r.get("HOLDER_STATE")),
+                    })
                 continue
             code = str(r.get("SECURITY_CODE") or "")
             try:
@@ -206,18 +237,27 @@ def build(quarters: list, px: dict, px_at: str, min_ratio: float) -> dict:
             hit += 1
         log(f"    {q}：全市场 {len(all_rows)} 条，外资命中 {hit} 条")
     rows.sort(key=lambda x: (x["code"], x["q"], x["rank"]))
+    state_rows.sort(key=lambda x: (x["code"], x["q"], x["rank"]))
+    log(f"    地方国资席位命中 {len(state_rows)} 条")
     today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
     return {
         "_source": SOURCE_NOTE,
         "updated": today,
         "price_date": px_at,
         "rows": rows,
+    }, {
+        "_source": ("东方财富公开数据 RPT_F10_EH_FREEHOLDERS 重建；按股东名称关键词识别国资类股东"
+                    "（国有资产监督管理/国资委/国资运营等），口径与人工判断不同，仅作客观事实展示，"
+                    "不构成投资建议。"),
+        "updated": today,
+        "rows": state_rows,
     }
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="out/pool.json")
+    ap.add_argument("--out-state", default="out/state-holders.json")
     ap.add_argument("--quarters", type=int, default=2)
     ap.add_argument("--px", default="out/px.json")
     ap.add_argument("--min-ratio", type=float, default=0.1)
@@ -228,13 +268,16 @@ def main() -> int:
         return 1
     px, px_at = load_px(args.px)
     log(f"[*] 报告期 {quarters}；现价 {len(px)} 只（{px_at or '无'}）")
-    out = build(quarters, px, px_at, args.min_ratio)
+    out, state = build(quarters, px, px_at, args.min_ratio)
     if not out["rows"]:
         log("[!] 没有命中任何外资持仓，拒绝覆盖输出")
         return 1
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     log(f"[+] 已写出 {args.out}：{len(out['rows'])} 条，updated {out['updated']}")
+    with open(args.out_state, "w", encoding="utf-8") as f:
+        json.dump(state, f, ensure_ascii=False, separators=(",", ":"))
+    log(f"[+] 已写出 {args.out_state}：{len(state['rows'])} 条")
     return 0
 
 

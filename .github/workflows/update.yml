@@ -120,10 +120,20 @@ jobs:
       # 可选增强：东财十大流通股东外资池（原上游注销后自建重算，失败不影响主管线）
       - name: 重建机构持仓池（可选）
         continue-on-error: true
-        run: python scripts/export_pool.py --out out/pool.json --quarters 4 --px out/px.json
+        run: python scripts/export_pool.py --out out/pool.json --out-state out/state-holders.json --quarters 4 --px out/px.json
       - name: 重建公告事件（可选）
         continue-on-error: true
         run: python scripts/export_events.py --out out/events.json --days 90
+
+      # 可选增强：东财财报三项 + 中登质押重建排雷底稿 risk0..9（原上游注销后自建重算）
+      - name: 重建排雷底稿（可选）
+        continue-on-error: true
+        run: python scripts/export_risk.py --out-dir out
+
+      # 可选增强：按规则重算研究榜（依赖 pool/state-holders/events/seats/px + 东财涨停池与解禁表）
+      - name: 重建研究榜（可选）
+        continue-on-error: true
+        run: python scripts/export_research.py --out out/research.json --top 30
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
@@ -163,10 +173,20 @@ jobs:
 
       - name: 重建机构持仓池（可选）
         continue-on-error: true
-        run: python scripts/export_pool.py --out out/pool.json --quarters 4 --px out/px.json
+        run: python scripts/export_pool.py --out out/pool.json --out-state out/state-holders.json --quarters 4 --px out/px.json
       - name: 重建公告事件（可选）
         continue-on-error: true
         run: python scripts/export_events.py --out out/events.json --days 90
+
+      # 可选增强：东财财报三项 + 中登质押重建排雷底稿 risk0..9（原上游注销后自建重算）
+      - name: 重建排雷底稿（可选）
+        continue-on-error: true
+        run: python scripts/export_risk.py --out-dir out
+
+      # 可选增强：按规则重算研究榜（依赖 pool/state-holders/events/seats/px + 东财涨停池与解禁表）
+      - name: 重建研究榜（可选）
+        continue-on-error: true
+        run: python scripts/export_research.py --out out/research.json --top 30
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
