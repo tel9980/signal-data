@@ -112,6 +112,11 @@ jobs:
         continue-on-error: true
         run: python scripts/export_kline.py --out-dir out --count 250
 
+      # 可选增强：东财龙虎榜席位统计（原上游注销后自建重算，失败不影响主管线）
+      - name: 重建龙虎榜席位（可选）
+        continue-on-error: true
+        run: python scripts/export_seats.py --out out/seats.json --days 180
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -143,6 +148,10 @@ jobs:
       - name: 导出观察股日 K（可选）
         continue-on-error: true
         run: python scripts/export_kline.py --out-dir out --count 250
+
+      - name: 重建龙虎榜席位（可选）
+        continue-on-error: true
+        run: python scripts/export_seats.py --out out/seats.json --days 180
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
