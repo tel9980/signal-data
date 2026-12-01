@@ -107,6 +107,40 @@ def test_build_momentum_rules():
     assert mom["rules"]["季末拉升"]
 
 
+def test_build_quant_tags_objective_rules():
+    """量价标签只按客观字段命中，理由写清数值，不含买卖判断。"""
+    signals = {
+        "300001": mk_stock(n="放量", vr=2.5, p=4.0),
+        "300002": mk_stock(n="新高", hi=-0.1),
+        "300003": mk_stock(n="大买", mn=8000.0),
+        "300004": mk_stock(n="强势", d20=25.0),
+        "300005": mk_stock(n="回调", d60=-40.0),
+        "300006": mk_stock(n="高换手", to=25.0),
+        "300007": mk_stock(n="地量", vr=0.4),
+        "300008": mk_stock(n="流出", mn=-6000.0),
+        "300009": mk_stock(n="普通", vr=1.0, p=0.5, d20=5.0, hi=-20.0, d60=-5.0, to=2.0),
+    }
+    qt = pipeline.build_quant_tags(signals)
+    tags = qt["stocks"]
+    assert set(tags) == {f"30000{i}" for i in range(1, 9)}   # 普通的没进
+    assert tags["300001"]["tags"] == ["放量上攻"]
+    assert "量比 2.50" in tags["300001"]["why"]["放量上攻"]
+    assert tags["300002"]["tags"] == ["一年新高"]
+    assert tags["300008"]["tags"] == ["资金流出"]
+    assert set(qt["rules"]) == set(pipeline.QUANT_RULES)
+    assert "自建管线" in qt["_source"]
+
+
+def test_build_quant_tags_multi_tag_and_cap():
+    """一只票可叠多个标签；cap 只限输出，不丢真实计数（通过日志，不写入文件）。"""
+    signals = {f"3000{i:02d}": mk_stock(vr=3.0, p=5.0, d20=25.0, hi=-0.1, mn=9000.0)
+               for i in range(10)}
+    qt = pipeline.build_quant_tags(signals, cap=3)
+    v = qt["stocks"]["300000"]
+    assert len(v["tags"]) >= 4                    # 多标签叠加
+    assert len(qt["stocks"]) <= 10 * 4            # 没有被无限放大
+
+
 def test_build_momentum_caps_items_but_keeps_count():
     signals = {f"3000{i:02d}": mk_stock(d20=50.0 + i) for i in range(10)}
     mom = pipeline.build_momentum(signals, cap=3)

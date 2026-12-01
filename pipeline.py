@@ -66,6 +66,21 @@ RULES = {
     "主力大买": "当日主力净流入 ≥ 5000 万元",
 }
 
+# 量价标签：只从 signals.json 的纯量价字段客观计算，不依赖公告/股东名册。
+# 原上游 zentaox 注销后，事件类标签（解禁/外资/重组等）无源可更新；这一组用自建行情重算，
+# 口径统一、零新依赖。标签名刻意与事件类不重名，前端合并时不会覆盖历史标签。
+# 只陈述客观量价事实，不含任何买卖判断。
+QUANT_RULES = {
+    "放量上攻": "当日量比 ≥ 2 且涨幅 ≥ 3%",
+    "一年新高": "收盘价站上近 250 日最高价的 99.5%",
+    "主力大买": "当日主力净流入 ≥ 5000 万元",
+    "近月强势": "近 20 个交易日涨幅超过 20%",
+    "阶段回调": "近 60 个交易日跌幅超过 30%",
+    "高换手": "当日换手率超过 20%",
+    "地量": "当日量比低于 0.6（较前 5 日均量明显缩量）",
+    "资金流出": "当日主力净流出超过 5000 万元",
+}
+
 
 def log(msg: str) -> None:
     print(msg, flush=True)
@@ -573,6 +588,58 @@ def build_momentum(signals: dict[str, dict], cap: int = 300) -> dict:
     return {"rules": RULES, "groups": groups}
 
 
+def build_quant_tags(signals: dict[str, dict], cap: int = 200) -> dict:
+    """从纯量价字段生成标签，格式兼容前端 tags.json（rules/stocks/why）。
+
+    上游 zentaox 注销后事件类标签永久冻结；这组标签用自建行情重算，前端叠加显示，
+    与历史标签分开标注。cap 限制每标签 Stock 数，避免个别宽口径标签把文件撑大。
+    """
+    # (标签名, 命中判定, 排序键[越小越靠前], 命中理由模板)
+    picks = [
+        ("放量上攻", lambda s: (s.get("vr") or 0) >= 2 and (s.get("p") or 0) >= 3,
+         lambda s: -((s.get("vr") or 0) * max(s.get("p") or 0, 0)),
+         lambda s: "量比 %.2f、涨 %.2f%%" % (s.get("vr") or 0, s.get("p") or 0)),
+        ("一年新高", lambda s: s.get("hi") is not None and s["hi"] >= -0.5,
+         lambda s: -(s.get("p") or 0),
+         lambda s: "距 250 日高点 %.2f%%" % (s.get("hi") or 0)),
+        ("主力大买", lambda s: s.get("mn") is not None and s["mn"] >= 5000,
+         lambda s: -(s.get("mn") or 0),
+         lambda s: "主力净流入 %.0f 万" % (s.get("mn") or 0)),
+        ("近月强势", lambda s: s.get("d20") is not None and s["d20"] > 20,
+         lambda s: -(s.get("d20") or 0),
+         lambda s: "近 20 日涨 %.2f%%" % (s.get("d20") or 0)),
+        ("阶段回调", lambda s: s.get("d60") is not None and s["d60"] < -30,
+         lambda s: s.get("d60") or 0,
+         lambda s: "近 60 日跌 %.2f%%" % (s.get("d60") or 0)),
+        ("高换手", lambda s: s.get("to") is not None and s["to"] > 20,
+         lambda s: -(s.get("to") or 0),
+         lambda s: "换手 %.2f%%" % (s.get("to") or 0)),
+        ("地量", lambda s: s.get("vr") is not None and 0 < s["vr"] < 0.6,
+         lambda s: s.get("vr") or 0,
+         lambda s: "量比 %.2f" % (s.get("vr") or 0)),
+        ("资金流出", lambda s: s.get("mn") is not None and s["mn"] <= -5000,
+         lambda s: s.get("mn") or 0,
+         lambda s: "主力净流出 %.0f 万" % abs(s.get("mn") or 0)),
+    ]
+    hits: dict[str, dict] = {}
+    for key, test, order, why in picks:
+        rows = [(c, s) for c, s in signals.items() if test(s)]
+        rows.sort(key=lambda kv: order(kv[1]))
+        count = len(rows)
+        for c, s in rows[:cap]:
+            v = hits.setdefault(c, {"name": s.get("n") or "", "tags": [], "why": {}})
+            if key not in v["tags"]:
+                v["tags"].append(key)
+                v["why"][key] = why(s)
+        log(f"[*] 量价标签「{key}」：{count} 只（输出前 {min(count, cap)} 只）")
+    return {
+        "_source": "自建管线（signal-data）——仅量价客观数值，不含买卖判断",
+        "updated": "",  # 调用处填 at
+        "rules": QUANT_RULES,
+        "stocks": hits,
+    }
+
+
 # ---------------------------------------------------------------- 发布工具 ----
 
 def _write_json(path: Path, obj, *, indent=None) -> None:
@@ -823,6 +890,9 @@ def fetch_all(client, out_dir: Path, args, now_cn, version: str, started: float,
             _write_json(stage / "signals.json", {"updated": at, "fields": FIELDS, "stocks": signals})
             mom["updated"] = at
             _write_json(stage / "momentum.json", mom, indent=1)
+            qt = build_quant_tags(signals)
+            qt["updated"] = at
+            _write_json(stage / "quant-tags.json", qt)
             # 首屏单文件：px + signals + momentum + indices 一次请求拿全
             _write_json(stage / "live.json", {"updated": at, "at": at, "px": px,
                                               "stocks": signals, "momentum": mom,
@@ -870,6 +940,9 @@ def merge_shards(shard_dir: Path, out_dir: Path, client, args, now_cn, version: 
         _write_json(stage / "signals.json", {"updated": at, "fields": FIELDS, "stocks": stocks})
         mom["updated"] = at
         _write_json(stage / "momentum.json", mom, indent=1)
+        qt = build_quant_tags(stocks)
+        qt["updated"] = at
+        _write_json(stage / "quant-tags.json", qt)
         _write_json(stage / "live.json", {"updated": at, "at": at, "px": px,
                                           "stocks": stocks, "momentum": mom, "indices": items})
         _write_json(stage / "live-core.json", {"updated": at, "at": at, "px": px,
