@@ -164,6 +164,12 @@ jobs:
         timeout-minutes: 8
         run: python scripts/export_reports.py --out out/reports.json --days 120
 
+      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），名单仍用人工那份
+      - name: 重算题材行情指标（可选）
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json
+
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
 
@@ -245,6 +251,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: python scripts/export_reports.py --out out/reports.json --days 120
+
+      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），名单仍用人工那份
+      - name: 重算题材行情指标（可选）
+        continue-on-error: true
+        timeout-minutes: 6
+        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
