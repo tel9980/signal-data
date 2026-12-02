@@ -164,11 +164,18 @@ jobs:
         timeout-minutes: 8
         run: python scripts/export_reports.py --out out/reports.json --days 120
 
-      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），名单仍用人工那份
+      # 题材名单：扫巨潮公告正文（全文检索），出现产业链关键词就收进名单，摘录命中原句。
+      # 这是 2026-12-02 起替代原人工冻结名单的全自动版本。
+      - name: 重建题材名单（可选）
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/export_themes.py --out out/themes-auto.json --pages 3
+
+      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），覆盖人工名单与自动名单的全部代码
       - name: 重算题材行情指标（可选）
         continue-on-error: true
         timeout-minutes: 6
-        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json
+        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json --auto out/themes-auto.json
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh
@@ -252,11 +259,18 @@ jobs:
         timeout-minutes: 8
         run: python scripts/export_reports.py --out out/reports.json --days 120
 
-      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），名单仍用人工那份
+      # 题材名单：扫巨潮公告正文（全文检索），出现产业链关键词就收进名单，摘录命中原句。
+      # 这是 2026-12-02 起替代原人工冻结名单的全自动版本。
+      - name: 重建题材名单（可选）
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python scripts/export_themes.py --out out/themes-auto.json --pages 3
+
+      # 可选增强：题材页「行情指标」层（量能/离高点/近5日涨停/同名板块），覆盖人工名单与自动名单的全部代码
       - name: 重算题材行情指标（可选）
         continue-on-error: true
         timeout-minutes: 6
-        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json
+        run: python scripts/export_theme_tide.py --out out/theme-tide.json --signals out/signals.json --boards out/boards.json --board-hist out/board-hist.json --auto out/themes-auto.json
 
       - name: Commit (rolling)
         run: bash scripts/commit_data.sh

@@ -65,6 +65,7 @@ def main() -> int:
     ap.add_argument("--signals", default="out/signals.json")
     ap.add_argument("--boards", default="out/boards.json")
     ap.add_argument("--board-hist", default="out/board-hist.json")
+    ap.add_argument("--auto", default="out/themes-auto.json", help="程序扫公告自动重建的名单（有就一起算）")
     args = ap.parse_args()
 
     try:
@@ -73,16 +74,28 @@ def main() -> int:
         log(f"[x] 取不到 themes.json：{type(exc).__name__}: {str(exc)[:60]}")
         return 1
 
-    codes: dict[str, str] = {}
-    for th in themes.get("themes") or []:
-        for g in th.get("segments") or []:
-            for x in g.get("items") or []:
-                if x.get("code"):
-                    codes[x["code"]] = x.get("name") or ""
+    def collect(src: dict) -> dict[str, str]:
+        out: dict[str, str] = {}
+        for th in src.get("themes") or []:
+            for g in th.get("segments") or []:
+                for x in g.get("items") or []:
+                    if x.get("code"):
+                        out[x["code"]] = x.get("name") or ""
+        return out
+
+    codes = collect(themes)
+    n_manual = len(codes)
+    # 自动重建的名单（themes-auto.json）如果存在，一并算行情指标——前端优先显示它
+    try:
+        auto = load_json(args.auto)
+    except Exception:                                          # noqa: BLE001
+        auto = {}
+    auto_codes = collect(auto) if auto else {}
+    codes.update(auto_codes)
     if not codes:
         log("[x] themes.json 里没有代码，拒绝生成")
         return 1
-    log(f"[*] 人工名单 {len(codes)} 只（冻结于 {themes.get('updated')}）")
+    log(f"[*] 名单 {len(codes)} 只（人工留档 {n_manual} 只 · 公告扫描 {len(auto_codes)} 只）")
 
     try:
         sig = load_json(args.signals)
@@ -146,6 +159,7 @@ def main() -> int:
         "_source": SRC,
         "updated": at[:10] if at else "",
         "frozen": themes.get("updated") or "",
+        "auto_updated": auto.get("updated") or "",
         "zt_days": [d.isoformat() for d, _ in days],
         "boards": boards_meta,
         "tide": tide,
