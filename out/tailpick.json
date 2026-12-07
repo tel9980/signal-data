@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 15:00",
+  "updated": "2026-12-07 15:15",
   "date": "2026-12-07",
   "gate": {
     "ok": true,
@@ -39,7 +39,8 @@
       "flow_yi": 0.0,
       "limitups": 0,
       "continuity": 6,
-      "score": 12.0
+      "score": 12.0,
+      "chg_live": false
     },
     {
       "code": "BK1239",
@@ -48,7 +49,8 @@
       "flow_yi": 0.0,
       "limitups": 0,
       "continuity": 4,
-      "score": 8.0
+      "score": 8.0,
+      "chg_live": false
     },
     {
       "code": "BK477",
@@ -57,7 +59,8 @@
       "flow_yi": 0.0,
       "limitups": 0,
       "continuity": 3,
-      "score": 6.0
+      "score": 6.0,
+      "chg_live": false
     }
   ],
   "picks": [
