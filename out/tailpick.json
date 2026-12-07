@@ -84,7 +84,8 @@
       "stop_loss": 5.0784,
       "suggested_shares": 2200,
       "open_price": 5.52,
-      "bar_date": "2026-12-07"
+      "bar_date": "2026-12-07",
+      "hold_days": 10
     },
     {
       "signal_id": 2,
@@ -106,7 +107,8 @@
       "stop_loss": 82.7435960219764,
       "suggested_shares": 100,
       "open_price": 84.42,
-      "bar_date": "2026-12-07"
+      "bar_date": "2026-12-07",
+      "hold_days": 10
     },
     {
       "signal_id": 3,
@@ -127,7 +129,8 @@
       "stop_loss": 4.0204,
       "suggested_shares": 2800,
       "open_price": 4.37,
-      "bar_date": "2026-12-07"
+      "bar_date": "2026-12-07",
+      "hold_days": 10
     }
   ],
   "stats": {
