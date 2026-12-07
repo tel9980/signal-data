@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-07 09:58",
+  "date": "2026-12-07",
+  "gate": {
+    "ok": true,
+    "reason": "大盘未触发大跌闸门",
+    "indices": [],
+    "up": 0,
+    "down": 0
+  },
+  "sectors": [
+    {
+      "code": "BK1279",
+      "name": "非白酒",
+      "chg": 2.26,
+      "flow_yi": 1.01881622,
+      "limitups": 1,
+      "continuity": 0,
+      "score": 8.029408109999999
+    },
+    {
+      "code": "BK1617",
+      "name": "黄金",
+      "chg": 3.39,
+      "flow_yi": 1.70272608,
+      "limitups": 0,
+      "continuity": 0,
+      "score": 7.63136304
+    },
+    {
+      "code": "BK0732",
+      "name": "贵金属",
+      "chg": 3.2,
+      "flow_yi": 2.10688912,
+      "limitups": 0,
+      "continuity": 0,
+      "score": 7.45344456
+    }
+  ],
+  "picks": [
+    {
+      "code": "600132",
+      "name": "重庆啤酒",
+      "sector": "非白酒",
+      "signal_price": 43.02,
+      "score": 60,
+      "signals": [
+        "s1",
+        "s3"
+      ],
+      "buy_conditions": "站稳MA20 39.85 且 RSI<70 且量比>1.2",
+      "falsify": "收盘跌破MA20 39.85 且量比>1.5",
+      "status": "signal",
+      "buy_price": null,
+      "sell_price": null,
+      "pnl_pct": null
+    },
+    {
+      "code": "000506",
+      "name": "招金黄金",
+      "sector": "黄金",
+      "signal_price": 13.28,
+      "score": 6,
+      "signals": [],
+      "buy_conditions": "站稳MA20 13.09 且 RSI<70 且量比>1.2",
+      "falsify": "收盘跌破MA20 13.09 且量比>1.5",
+      "status": "signal",
+      "buy_price": null,
+      "sell_price": null,
+      "pnl_pct": null
+    },
+    {
+      "code": "000426",
+      "name": "兴业银锡",
+      "sector": "贵金属",
+      "signal_price": 21.26,
+      "score": 6,
+      "signals": [],
+      "buy_conditions": "站稳MA20 21.00 且 RSI<70 且量比>1.2",
+      "falsify": "收盘跌破MA20 21.00 且量比>1.5",
+      "status": "signal",
+      "buy_price": null,
+      "sell_price": null,
+      "pnl_pct": null
+    }
+  ],
+  "stats": {
+    "period": "all",
+    "trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate": 0.0,
+    "profit_factor": 0.0,
+    "avg_return": 0.0
+  }
+}
