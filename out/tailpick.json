@@ -1,87 +1,121 @@
 {
-  "updated": "2026-12-07 09:58",
+  "updated": "2026-12-07 14:37",
   "date": "2026-12-07",
   "gate": {
-    "ok": true,
-    "reason": "大盘未触发大跌闸门",
-    "indices": [],
-    "up": 0,
-    "down": 0
+    "ok": false,
+    "reason": "北证50 跌 -4.20%（阈值 -3.5%）",
+    "indices": [
+      {
+        "name": "上证指数",
+        "chg": -0.7458500175477931
+      },
+      {
+        "name": "创业板指",
+        "chg": -2.6846892004978686
+      },
+      {
+        "name": "科创50",
+        "chg": -2.398830340611857
+      },
+      {
+        "name": "北证50",
+        "chg": -4.202045542261679
+      }
+    ],
+    "up": 5933,
+    "down": 0,
+    "index_source": "live",
+    "breadth_source": "live"
   },
   "sectors": [
     {
-      "code": "BK1279",
-      "name": "非白酒",
-      "chg": 2.26,
-      "flow_yi": 1.01881622,
+      "code": "BK1277",
+      "name": "白酒Ⅱ",
+      "chg": 3.72,
+      "flow_yi": 14.7658048,
       "limitups": 1,
       "continuity": 0,
-      "score": 8.029408109999999
+      "score": 17.8229024
     },
     {
-      "code": "BK1617",
-      "name": "黄金",
-      "chg": 3.39,
-      "flow_yi": 1.70272608,
+      "code": "BK1575",
+      "name": "白酒Ⅲ",
+      "chg": 3.72,
+      "flow_yi": 14.7658048,
       "limitups": 0,
       "continuity": 0,
-      "score": 7.63136304
+      "score": 14.8229024
     },
     {
-      "code": "BK0732",
-      "name": "贵金属",
-      "chg": 3.2,
-      "flow_yi": 2.10688912,
-      "limitups": 0,
+      "code": "BK0476",
+      "name": "装修建材",
+      "chg": 0.23,
+      "flow_yi": 2.10863184,
+      "limitups": 4,
       "continuity": 0,
-      "score": 7.45344456
+      "score": 13.51431592
     }
   ],
   "picks": [
     {
-      "code": "600132",
-      "name": "重庆啤酒",
-      "sector": "非白酒",
-      "signal_price": 43.02,
-      "score": 60,
+      "signal_id": null,
+      "code": "000568",
+      "name": "泸州老窖",
+      "sector": "白酒Ⅱ",
+      "signal_price": 88.06,
+      "score": 67,
       "signals": [
         "s1",
         "s3"
       ],
-      "buy_conditions": "站稳MA20 39.85 且 RSI<70 且量比>1.2",
-      "falsify": "收盘跌破MA20 39.85 且量比>1.5",
+      "buy_conditions": "多头排列 MA20 80.43>MA60 75.72 且 RSI 20-75；接近20日新高 88.06 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 80.43 或 RSI>75；收盘跌破 MA20 80.43 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
-      "pnl_pct": null
+      "pnl_pct": null,
+      "stop_loss": 82.70717912449862,
+      "suggested_shares": 100
     },
     {
-      "code": "000506",
-      "name": "招金黄金",
-      "sector": "黄金",
-      "signal_price": 13.28,
-      "score": 6,
-      "signals": [],
-      "buy_conditions": "站稳MA20 13.09 且 RSI<70 且量比>1.2",
-      "falsify": "收盘跌破MA20 13.09 且量比>1.5",
+      "signal_id": null,
+      "code": "002718",
+      "name": "友邦吊顶",
+      "sector": "装修建材",
+      "signal_price": 91.42,
+      "score": 67,
+      "signals": [
+        "s1",
+        "s3"
+      ],
+      "buy_conditions": "多头排列 MA20 84.07>MA60 82.57 且 RSI 20-75；接近20日新高 91.42 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 84.07 或 RSI>75；收盘跌破 MA20 84.07 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
-      "pnl_pct": null
+      "pnl_pct": null,
+      "stop_loss": 84.10640000000001,
+      "suggested_shares": 100
     },
     {
-      "code": "000426",
-      "name": "兴业银锡",
-      "sector": "贵金属",
-      "signal_price": 21.26,
-      "score": 6,
-      "signals": [],
-      "buy_conditions": "站稳MA20 21.00 且 RSI<70 且量比>1.2",
-      "falsify": "收盘跌破MA20 21.00 且量比>1.5",
+      "signal_id": null,
+      "code": "000596",
+      "name": "古井贡酒",
+      "sector": "白酒Ⅱ",
+      "signal_price": 116.99,
+      "score": 59,
+      "signals": [
+        "s1",
+        "s3"
+      ],
+      "buy_conditions": "多头排列 MA20 107.77>MA60 97.91 且 RSI 20-75；接近20日新高 116.99 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 107.77 或 RSI>75；收盘跌破 MA20 107.77 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
-      "pnl_pct": null
+      "pnl_pct": null,
+      "stop_loss": 107.6308,
+      "suggested_shares": 100
     }
   ],
   "stats": {
@@ -92,5 +126,8 @@
     "win_rate": 0.0,
     "profit_factor": 0.0,
     "avg_return": 0.0
-  }
+  },
+  "degraded": false,
+  "stale": false,
+  "pending_sells": []
 }
