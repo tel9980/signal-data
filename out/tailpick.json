@@ -1,121 +1,124 @@
 {
-  "updated": "2026-12-07 14:37",
+  "updated": "2026-12-07 14:50",
   "date": "2026-12-07",
   "gate": {
-    "ok": false,
-    "reason": "北证50 跌 -4.20%（阈值 -3.5%）",
+    "ok": true,
+    "reason": "大盘未触发大跌闸门",
     "indices": [
       {
         "name": "上证指数",
-        "chg": -0.7458500175477931
+        "chg": -0.5471593311391741
+      },
+      {
+        "name": "深证成指",
+        "chg": -0.7791751471349493
       },
       {
         "name": "创业板指",
-        "chg": -2.6846892004978686
+        "chg": -2.016490448538512
       },
       {
-        "name": "科创50",
-        "chg": -2.398830340611857
+        "name": "中证500",
+        "chg": -0.8040479872300085
       },
       {
-        "name": "北证50",
-        "chg": -4.202045542261679
+        "name": "中证1000",
+        "chg": -1.3733113673805548
       }
     ],
-    "up": 5933,
-    "down": 0,
+    "up": 1746,
+    "down": 3666,
     "index_source": "live",
-    "breadth_source": "live"
+    "breadth_source": "local"
   },
   "sectors": [
     {
-      "code": "BK1277",
-      "name": "白酒Ⅱ",
-      "chg": 3.72,
-      "flow_yi": 14.7658048,
-      "limitups": 1,
-      "continuity": 0,
-      "score": 17.8229024
-    },
-    {
-      "code": "BK1575",
-      "name": "白酒Ⅲ",
-      "chg": 3.72,
-      "flow_yi": 14.7658048,
+      "code": "BK1051",
+      "name": "昨日连板_含一字",
+      "chg": 0.0,
+      "flow_yi": 0.0,
       "limitups": 0,
-      "continuity": 0,
-      "score": 14.8229024
+      "continuity": 6,
+      "score": 12.0
     },
     {
-      "code": "BK0476",
-      "name": "装修建材",
-      "chg": 0.23,
-      "flow_yi": 2.10863184,
-      "limitups": 4,
-      "continuity": 0,
-      "score": 13.51431592
+      "code": "BK1239",
+      "name": "白色家电",
+      "chg": 0.0,
+      "flow_yi": 0.0,
+      "limitups": 0,
+      "continuity": 4,
+      "score": 8.0
+    },
+    {
+      "code": "BK477",
+      "name": "酿酒概念",
+      "chg": 0.0,
+      "flow_yi": 0.0,
+      "limitups": 0,
+      "continuity": 3,
+      "score": 6.0
     }
   ],
   "picks": [
     {
       "signal_id": null,
+      "code": "000521",
+      "name": "长虹美菱",
+      "sector": "白色家电",
+      "signal_price": 5.52,
+      "score": 77,
+      "signals": [
+        "s1",
+        "s3"
+      ],
+      "buy_conditions": "多头排列 MA20 4.56>MA60 4.38 且 RSI 20-75；接近20日新高 5.52 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 4.56 或 RSI>75；收盘跌破 MA20 4.56 或量比<0.9",
+      "status": "signal",
+      "buy_price": null,
+      "sell_price": null,
+      "pnl_pct": null,
+      "stop_loss": 5.0784,
+      "suggested_shares": 2200
+    },
+    {
+      "signal_id": null,
       "code": "000568",
-      "name": "泸州老窖",
-      "sector": "白酒Ⅱ",
-      "signal_price": 88.06,
+      "name": "",
+      "sector": "酿酒概念",
+      "signal_price": 88.41,
       "score": 67,
       "signals": [
         "s1",
         "s3"
       ],
-      "buy_conditions": "多头排列 MA20 80.43>MA60 75.72 且 RSI 20-75；接近20日新高 88.06 且量比≥0.9 且 ATR≤8.0%",
-      "falsify": "收盘跌破 MA20 80.43 或 RSI>75；收盘跌破 MA20 80.43 或量比<0.9",
+      "buy_conditions": "多头排列 MA20 80.45>MA60 75.72 且 RSI 20-75；接近20日新高 88.41 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 80.45 或 RSI>75；收盘跌破 MA20 80.45 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
       "pnl_pct": null,
-      "stop_loss": 82.70717912449862,
+      "stop_loss": 83.0535960219764,
       "suggested_shares": 100
     },
     {
       "signal_id": null,
-      "code": "002718",
-      "name": "友邦吊顶",
-      "sector": "装修建材",
-      "signal_price": 91.42,
-      "score": 67,
+      "code": "000536",
+      "name": "",
+      "sector": "昨日连板_含一字",
+      "signal_price": 4.37,
+      "score": 49,
       "signals": [
-        "s1",
         "s3"
       ],
-      "buy_conditions": "多头排列 MA20 84.07>MA60 82.57 且 RSI 20-75；接近20日新高 91.42 且量比≥0.9 且 ATR≤8.0%",
-      "falsify": "收盘跌破 MA20 84.07 或 RSI>75；收盘跌破 MA20 84.07 或量比<0.9",
+      "buy_conditions": "接近20日新高 4.37 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 3.17 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
       "pnl_pct": null,
-      "stop_loss": 84.10640000000001,
-      "suggested_shares": 100
-    },
-    {
-      "signal_id": null,
-      "code": "000596",
-      "name": "古井贡酒",
-      "sector": "白酒Ⅱ",
-      "signal_price": 116.99,
-      "score": 59,
-      "signals": [
-        "s1",
-        "s3"
-      ],
-      "buy_conditions": "多头排列 MA20 107.77>MA60 97.91 且 RSI 20-75；接近20日新高 116.99 且量比≥0.9 且 ATR≤8.0%",
-      "falsify": "收盘跌破 MA20 107.77 或 RSI>75；收盘跌破 MA20 107.77 或量比<0.9",
-      "status": "signal",
-      "buy_price": null,
-      "sell_price": null,
-      "pnl_pct": null,
-      "stop_loss": 107.6308,
-      "suggested_shares": 100
+      "stop_loss": 4.0204,
+      "suggested_shares": 2800
     }
   ],
   "stats": {
@@ -127,7 +130,7 @@
     "profit_factor": 0.0,
     "avg_return": 0.0
   },
-  "degraded": false,
+  "degraded": true,
   "stale": false,
   "pending_sells": []
 }
