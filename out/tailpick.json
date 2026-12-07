@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 14:53",
+  "updated": "2026-12-07 15:00",
   "date": "2026-12-07",
   "gate": {
     "ok": true,
@@ -7,57 +7,57 @@
     "indices": [
       {
         "name": "上证指数",
-        "chg": -0.5634635738347267
+        "chg": -0.4993519754386301
       },
       {
         "name": "深证成指",
-        "chg": -0.8140315071590922
+        "chg": -0.9514945248414616
       },
       {
         "name": "创业板指",
-        "chg": -2.0542969894948846
+        "chg": -2.2522503387720936
       },
       {
         "name": "中证500",
-        "chg": -0.8487866014865039
+        "chg": -0.9368608769391986
       },
       {
         "name": "中证1000",
-        "chg": -1.3907742998352566
+        "chg": -1.4785831960461284
       }
     ],
-    "up": 1580,
-    "down": 4353,
+    "up": 1746,
+    "down": 3666,
     "index_source": "live",
-    "breadth_source": "live"
+    "breadth_source": "local"
   },
   "sectors": [
     {
-      "code": "BK1277",
-      "name": "白酒Ⅱ",
-      "chg": 4.11,
-      "flow_yi": 15.44279184,
-      "limitups": 1,
-      "continuity": 3,
-      "score": 24.94139592
-    },
-    {
-      "code": "BK1575",
-      "name": "白酒Ⅲ",
-      "chg": 4.11,
-      "flow_yi": 15.44279184,
+      "code": "BK1051",
+      "name": "昨日连板_含一字",
+      "chg": 0.0,
+      "flow_yi": 0.0,
       "limitups": 0,
-      "continuity": 3,
-      "score": 21.94139592
+      "continuity": 6,
+      "score": 12.0
     },
     {
       "code": "BK1239",
       "name": "白色家电",
-      "chg": 2.32,
-      "flow_yi": 4.79334176,
-      "limitups": 2,
+      "chg": 0.0,
+      "flow_yi": 0.0,
+      "limitups": 0,
       "continuity": 4,
-      "score": 21.03667088
+      "score": 8.0
+    },
+    {
+      "code": "BK477",
+      "name": "酿酒概念",
+      "chg": 0.0,
+      "flow_yi": 0.0,
+      "limitups": 0,
+      "continuity": 3,
+      "score": 6.0
     }
   ],
   "picks": [
@@ -85,21 +85,40 @@
       "signal_id": 2,
       "code": "000568",
       "name": "泸州老窖",
-      "sector": "白酒Ⅱ",
-      "signal_price": 88.43,
+      "sector": "酿酒概念",
+      "signal_price": 88.1,
       "score": 67,
       "signals": [
         "s1",
         "s3"
       ],
-      "buy_conditions": "多头排列 MA20 80.45>MA60 75.72 且 RSI 20-75；接近20日新高 88.43 且量比≥0.9 且 ATR≤8.0%",
-      "falsify": "收盘跌破 MA20 80.45 或 RSI>75；收盘跌破 MA20 80.45 或量比<0.9",
+      "buy_conditions": "多头排列 MA20 80.43>MA60 75.72 且 RSI 20-75；接近20日新高 88.10 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 80.43 或 RSI>75；收盘跌破 MA20 80.43 或量比<0.9",
       "status": "signal",
       "buy_price": null,
       "sell_price": null,
       "pnl_pct": null,
-      "stop_loss": 83.07359602197641,
+      "stop_loss": 82.7435960219764,
       "suggested_shares": 100
+    },
+    {
+      "signal_id": 3,
+      "code": "000536",
+      "name": "华映科技",
+      "sector": "昨日连板_含一字",
+      "signal_price": 4.37,
+      "score": 49,
+      "signals": [
+        "s3"
+      ],
+      "buy_conditions": "接近20日新高 4.37 且量比≥0.9 且 ATR≤8.0%",
+      "falsify": "收盘跌破 MA20 3.17 或量比<0.9",
+      "status": "signal",
+      "buy_price": null,
+      "sell_price": null,
+      "pnl_pct": null,
+      "stop_loss": 4.0204,
+      "suggested_shares": 2800
     }
   ],
   "stats": {
@@ -111,7 +130,7 @@
     "profit_factor": 0.0,
     "avg_return": 0.0
   },
-  "degraded": false,
+  "degraded": true,
   "stale": false,
   "pending_sells": []
 }
