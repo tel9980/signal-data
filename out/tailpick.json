@@ -141,5 +141,49 @@
   },
   "degraded": true,
   "stale": false,
-  "pending_sells": []
+  "pending_sells": [],
+  "heat": {
+    "end": "2026-12-07",
+    "lookback": 20,
+    "hold_days": 5,
+    "verdict": "近 20 日反转类占优：s4 超跌反弹 4.63%/笔（138 笔，持有 5 天）",
+    "rows": [
+      {
+        "avg_return": 4.630936949561779,
+        "baseline_avg": -0.719423233429533,
+        "edge_vs_baseline": 5.350360182991311,
+        "hold_days": 5,
+        "strategy": "s4 超跌反弹",
+        "trades": 138,
+        "win_rate": 79.71014492753623
+      },
+      {
+        "avg_return": 0.8316959049700399,
+        "baseline_avg": -0.719423233429533,
+        "edge_vs_baseline": 1.5511191383995728,
+        "hold_days": 5,
+        "strategy": "s2 回踩MA20",
+        "trades": 52,
+        "win_rate": 51.92307692307693
+      },
+      {
+        "avg_return": -1.2340305667882459,
+        "baseline_avg": -0.719423233429533,
+        "edge_vs_baseline": -0.5146073333587129,
+        "hold_days": 5,
+        "strategy": "s1 多头排列",
+        "trades": 113,
+        "win_rate": 33.6283185840708
+      },
+      {
+        "avg_return": -3.0897769831277477,
+        "baseline_avg": -0.719423233429533,
+        "edge_vs_baseline": -2.3703537496982148,
+        "hold_days": 5,
+        "strategy": "s3 放量突破",
+        "trades": 56,
+        "win_rate": 26.785714285714285
+      }
+    ]
+  }
 }
