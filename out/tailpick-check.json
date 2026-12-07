@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-07 21:17:19",
+  "date": "2026-12-07",
+  "rows": [
+    {
+      "check_price": 4.37,
+      "code": "000536",
+      "drift_pct": 0.0,
+      "name": "华映科技",
+      "signal_price": 4.37,
+      "verdict": "ok"
+    },
+    {
+      "check_price": 88.1,
+      "code": "000568",
+      "drift_pct": 0.0,
+      "name": "泸州老窖",
+      "signal_price": 88.1,
+      "verdict": "ok"
+    },
+    {
+      "check_price": 5.52,
+      "code": "000521",
+      "drift_pct": 0.0,
+      "name": "长虹美菱",
+      "signal_price": 5.52,
+      "verdict": "ok"
+    }
+  ],
+  "warn_pct": 1.5
+}
