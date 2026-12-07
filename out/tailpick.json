@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 15:15",
+  "updated": "2026-12-07 15:29",
   "date": "2026-12-07",
   "gate": {
     "ok": true,
@@ -82,7 +82,9 @@
       "sell_price": null,
       "pnl_pct": null,
       "stop_loss": 5.0784,
-      "suggested_shares": 2200
+      "suggested_shares": 2200,
+      "open_price": 5.52,
+      "bar_date": "2026-12-07"
     },
     {
       "signal_id": 2,
@@ -102,7 +104,9 @@
       "sell_price": null,
       "pnl_pct": null,
       "stop_loss": 82.7435960219764,
-      "suggested_shares": 100
+      "suggested_shares": 100,
+      "open_price": 84.42,
+      "bar_date": "2026-12-07"
     },
     {
       "signal_id": 3,
@@ -121,7 +125,9 @@
       "sell_price": null,
       "pnl_pct": null,
       "stop_loss": 4.0204,
-      "suggested_shares": 2800
+      "suggested_shares": 2800,
+      "open_price": 4.37,
+      "bar_date": "2026-12-07"
     }
   ],
   "stats": {
