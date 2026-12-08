@@ -1,29 +1,29 @@
 {
-  "checked_at": "2026-12-07 21:17:19",
-  "date": "2026-12-07",
+  "checked_at": "2026-12-08 14:55:30",
+  "date": "2026-12-08",
   "rows": [
     {
-      "check_price": 4.37,
-      "code": "000536",
+      "check_price": 243.06,
+      "code": "603893",
       "drift_pct": 0.0,
-      "name": "华映科技",
-      "signal_price": 4.37,
+      "name": "瑞芯微",
+      "signal_price": 243.06,
       "verdict": "ok"
     },
     {
-      "check_price": 88.1,
-      "code": "000568",
+      "check_price": 16.94,
+      "code": "002843",
       "drift_pct": 0.0,
-      "name": "泸州老窖",
-      "signal_price": 88.1,
+      "name": "泰嘉股份",
+      "signal_price": 16.94,
       "verdict": "ok"
     },
     {
-      "check_price": 5.52,
-      "code": "000521",
-      "drift_pct": 0.0,
-      "name": "长虹美菱",
-      "signal_price": 5.52,
+      "check_price": 17.33,
+      "code": "300686",
+      "drift_pct": 1.1675423234092195,
+      "name": "智动力",
+      "signal_price": 17.13,
       "verdict": "ok"
     }
   ],
