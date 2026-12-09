@@ -1,30 +1,72 @@
 {
-  "checked_at": "2026-12-08 14:55:30",
-  "date": "2026-12-08",
+  "checked_at": "2026-12-09 14:55:30",
+  "date": "2026-12-09",
   "rows": [
     {
-      "check_price": 243.06,
-      "code": "603893",
-      "drift_pct": 0.0,
-      "name": "瑞芯微",
-      "signal_price": 243.06,
-      "verdict": "ok"
+      "check_price": 6.19,
+      "chg_pct": -3.43,
+      "code": "000417",
+      "drift_pct": -3.4321372854914154,
+      "limit_up": 7.05,
+      "name": "合百集团",
+      "signal_price": 6.41,
+      "verdict": "fade",
+      "volume_ratio": 1.4
     },
     {
-      "check_price": 16.94,
-      "code": "002843",
-      "drift_pct": 0.0,
-      "name": "泰嘉股份",
-      "signal_price": 16.94,
-      "verdict": "ok"
+      "check_price": 10.4,
+      "chg_pct": -9.72,
+      "code": "603708",
+      "drift_pct": -9.722222222222216,
+      "limit_up": 12.67,
+      "name": "家家悦",
+      "signal_price": 11.52,
+      "verdict": "fade",
+      "volume_ratio": 1.14
     },
     {
-      "check_price": 17.33,
-      "code": "300686",
-      "drift_pct": 1.1675423234092195,
-      "name": "智动力",
-      "signal_price": 17.13,
-      "verdict": "ok"
+      "check_price": 23.67,
+      "chg_pct": 0.77,
+      "code": "600570",
+      "drift_pct": 0.7662835249042285,
+      "limit_up": 25.84,
+      "name": "恒生电子",
+      "signal_price": 23.49,
+      "verdict": "ok",
+      "volume_ratio": 1.01
+    },
+    {
+      "check_price": 7.49,
+      "chg_pct": -3.35,
+      "code": "002111",
+      "drift_pct": -3.3548387096774164,
+      "limit_up": 8.53,
+      "name": "威海广泰",
+      "signal_price": 7.75,
+      "verdict": "fade",
+      "volume_ratio": 1.08
+    },
+    {
+      "check_price": 4.27,
+      "chg_pct": 0.0,
+      "code": "600219",
+      "drift_pct": 0.0,
+      "limit_up": 4.7,
+      "name": "南山铝业",
+      "signal_price": 4.27,
+      "verdict": "ok",
+      "volume_ratio": 0.97
+    },
+    {
+      "check_price": 24.85,
+      "chg_pct": 1.1,
+      "code": "600406",
+      "drift_pct": 1.098454027664781,
+      "limit_up": 27.04,
+      "name": "国电南瑞",
+      "signal_price": 24.58,
+      "verdict": "ok",
+      "volume_ratio": 1.07
     }
   ],
   "warn_pct": 1.5
