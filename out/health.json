@@ -1,230 +1,25 @@
 {
-  "updated": "2026-12-08 14:34",
-  "date": "2026-12-08",
+  "updated": "2026-12-09T14:33:12+08:00",
+  "date": "2026-12-09",
   "status": "ok",
   "stage": "publish",
   "message": "",
-  "gate": {
-    "ok": true,
-    "reason": "大盘未触发大跌闸门",
-    "indices": [
-      {
-        "name": "上证指数",
-        "chg": 1.1406368903133395
-      },
-      {
-        "name": "深证成指",
-        "chg": 1.5867175382385936
-      },
-      {
-        "name": "创业板指",
-        "chg": 1.488872567979234
-      },
-      {
-        "name": "中证500",
-        "chg": 2.610882242790649
-      },
-      {
-        "name": "中证1000",
-        "chg": 3.201705614313787
-      }
+  "warehouse": {
+    "last": "2026-12-08",
+    "lag_days": 1,
+    "stale": false
+  },
+  "signals": {
+    "date": "2026-12-09",
+    "gate_ok": false,
+    "sectors": 3,
+    "picks": 3,
+    "degraded": false,
+    "stale": false,
+    "warnings": [
+      "7 只候选当日已到涨停板，按信号价买不进，已排除"
     ],
-    "up": 5227,
-    "down": 708,
-    "index_source": "live",
-    "breadth_source": "live"
-  },
-  "sectors": [
-    {
-      "code": "BK1036",
-      "name": "半导体",
-      "chg": 4.67,
-      "flow_yi": 85.2310272,
-      "limitups": 5,
-      "continuity": 1,
-      "score": 71.9555136,
-      "chg_live": true,
-      "flow_kind": "net"
-    },
-    {
-      "code": "BK1201",
-      "name": "电子",
-      "chg": 4.09,
-      "flow_yi": 99.98310144,
-      "limitups": 10,
-      "continuity": 1,
-      "score": 60.17155072,
-      "chg_live": true,
-      "flow_kind": "net"
-    },
-    {
-      "code": "BK0545",
-      "name": "通用设备",
-      "chg": 4.43,
-      "flow_yi": 22.9325976,
-      "limitups": 8,
-      "continuity": 0,
-      "score": 44.3262988,
-      "chg_live": true,
-      "flow_kind": "net"
-    }
-  ],
-  "picks": [
-    {
-      "signal_id": null,
-      "code": "300686",
-      "name": "智动力",
-      "sector": "电子",
-      "signal_price": 17.13,
-      "score": 67,
-      "signals": [
-        "s1",
-        "s3"
-      ],
-      "buy_conditions": "多头排列 MA20 14.00>MA60 13.53 且 RSI 20-75；接近20日新高 17.13 且量比≥0.9 且 ATR≤8.0%",
-      "falsify": "收盘跌破 MA20 14.00 或 RSI>75；收盘跌破 MA20 14.00 或量比<0.9",
-      "status": "signal",
-      "buy_price": null,
-      "sell_price": null,
-      "pnl_pct": null,
-      "stop_loss": 15.759599999999999,
-      "suggested_shares": 700,
-      "open_price": 15.47,
-      "bar_date": "2026-12-08",
-      "hold_days": 10
-    },
-    {
-      "signal_id": null,
-      "code": "002843",
-      "name": "泰嘉股份",
-      "sector": "通用设备",
-      "signal_price": 16.94,
-      "score": 44,
-      "signals": [
-        "s1"
-      ],
-      "buy_conditions": "多头排列 MA20 15.20>MA60 14.75 且 RSI 20-75",
-      "falsify": "收盘跌破 MA20 15.20 或 RSI>75",
-      "status": "signal",
-      "buy_price": null,
-      "sell_price": null,
-      "pnl_pct": null,
-      "stop_loss": 15.584800000000001,
-      "suggested_shares": 700,
-      "open_price": 15.94,
-      "bar_date": "2026-12-08",
-      "hold_days": 10
-    },
-    {
-      "signal_id": null,
-      "code": "603893",
-      "name": "瑞芯微",
-      "sector": "半导体",
-      "signal_price": 243.06,
-      "score": 38,
-      "signals": [
-        "s1"
-      ],
-      "buy_conditions": "多头排列 MA20 213.63>MA60 202.61 且 RSI 20-75",
-      "falsify": "收盘跌破 MA20 213.63 或 RSI>75",
-      "status": "signal",
-      "buy_price": null,
-      "sell_price": null,
-      "pnl_pct": null,
-      "stop_loss": 223.61520000000002,
-      "suggested_shares": 100,
-      "open_price": 220.86,
-      "bar_date": "2026-12-08",
-      "hold_days": 10
-    }
-  ],
-  "stats": {
-    "period": "all",
-    "trades": 0,
-    "wins": 0,
-    "losses": 0,
-    "win_rate": 0.0,
-    "profit_factor": 0.0,
-    "avg_return": 0.0
-  },
-  "degraded": false,
-  "stale": false,
-  "pending_sells": [],
-  "blacklisted": [],
-  "pattern_picks": [
-    {
-      "code": "600073",
-      "name": "光明肉业",
-      "date": "2026-12-04",
-      "close": 4.9,
-      "surge_date": "2026-11-30",
-      "surge_open": 4.9,
-      "pullback_pct": 0.0,
-      "hold_days": 20
-    },
-    {
-      "code": "600366",
-      "name": "宁波韵升",
-      "date": "2026-12-04",
-      "close": 9.2,
-      "surge_date": "2026-12-01",
-      "surge_open": 9.2,
-      "pullback_pct": 0.0,
-      "hold_days": 20
-    },
-    {
-      "code": "600858",
-      "name": "银座股份",
-      "date": "2026-12-04",
-      "close": 4.3,
-      "surge_date": "2026-11-26",
-      "surge_open": 4.3,
-      "pullback_pct": 0.0,
-      "hold_days": 20
-    }
-  ],
-  "heat": {
-    "end": "2026-12-08",
-    "lookback": 20,
-    "hold_days": 5,
-    "verdict": "近 20 日反转类占优：s4 超跌反弹 4.47%/笔（79 笔，持有 5 天）",
-    "rows": [
-      {
-        "avg_return": 4.4697674504448965,
-        "baseline_avg": -1.606470906936667,
-        "edge_vs_baseline": 6.0762383573815635,
-        "hold_days": 5,
-        "strategy": "s4 超跌反弹",
-        "trades": 79,
-        "win_rate": 83.54430379746836
-      },
-      {
-        "avg_return": 1.1176311065924078,
-        "baseline_avg": -1.606470906936667,
-        "edge_vs_baseline": 2.724102013529075,
-        "hold_days": 5,
-        "strategy": "s2 回踩MA20",
-        "trades": 42,
-        "win_rate": 64.28571428571429
-      },
-      {
-        "avg_return": -0.5562040233493509,
-        "baseline_avg": -1.606470906936667,
-        "edge_vs_baseline": 1.050266883587316,
-        "hold_days": 5,
-        "strategy": "s1 多头排列",
-        "trades": 103,
-        "win_rate": 36.89320388349515
-      },
-      {
-        "avg_return": -1.6546145411700566,
-        "baseline_avg": -1.606470906936667,
-        "edge_vs_baseline": -0.04814363423338963,
-        "hold_days": 5,
-        "strategy": "s3 放量突破",
-        "trades": 41,
-        "win_rate": 31.70731707317073
-      }
-    ]
+    "pattern_picks": 3,
+    "pattern_note": "扫了 5847 只、截至 2026-12-08，命中 8 只（取回踩最紧的 3 只）"
   }
 }
