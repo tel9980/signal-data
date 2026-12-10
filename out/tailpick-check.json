@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-09 14:56:04",
-  "date": "2026-12-09",
+  "checked_at": "2026-12-10 14:55:19",
+  "date": "2026-12-10",
   "rows": [
     {
-      "check_price": 7.5,
-      "chg_pct": -3.23,
-      "code": "002111",
-      "drift_pct": -3.225806451612903,
-      "limit_up": 8.53,
-      "name": "威海广泰",
-      "signal_price": 7.75,
-      "verdict": "fade",
-      "volume_ratio": 1.07
+      "check_price": 4.88,
+      "chg_pct": -0.2,
+      "code": "000100",
+      "drift_pct": 0.41152263374484715,
+      "limit_up": 5.38,
+      "name": "TCL科技",
+      "signal_price": 4.86,
+      "verdict": "ok",
+      "volume_ratio": 0.94
     },
     {
-      "check_price": 4.27,
+      "check_price": 35.49,
+      "chg_pct": 0.77,
+      "code": "002142",
+      "drift_pct": 0.05638567803778722,
+      "limit_up": 38.74,
+      "name": "宁波银行",
+      "signal_price": 35.47,
+      "verdict": "ok",
+      "volume_ratio": 0.93
+    },
+    {
+      "check_price": 4.17,
       "chg_pct": 0.0,
-      "code": "600219",
-      "drift_pct": 0.0,
-      "limit_up": 4.7,
-      "name": "南山铝业",
-      "signal_price": 4.27,
+      "code": "600930",
+      "drift_pct": -0.23923444976076047,
+      "limit_up": 4.59,
+      "name": "华电新能",
+      "signal_price": 4.18,
       "verdict": "ok",
-      "volume_ratio": 0.97
-    },
-    {
-      "check_price": 24.84,
-      "chg_pct": 1.06,
-      "code": "600406",
-      "drift_pct": 1.057770545158672,
-      "limit_up": 27.04,
-      "name": "国电南瑞",
-      "signal_price": 24.58,
-      "verdict": "ok",
-      "volume_ratio": 1.08
+      "volume_ratio": 2.28
     }
   ],
   "warn_pct": 1.5
