@@ -1,39 +1,28 @@
 {
-  "checked_at": "2026-12-11 14:55:06",
-  "date": "2026-12-11",
+  "checked_at": "2026-12-14 14:55:10",
+  "date": "2026-12-14",
   "rows": [
     {
-      "check_price": 62.86,
-      "chg_pct": 4.35,
-      "code": "603662",
-      "drift_pct": 0.46348090139044135,
-      "limit_up": 66.26,
-      "name": "柯力传感",
-      "signal_price": 62.57,
+      "check_price": 21.01,
+      "chg_pct": 2.04,
+      "code": "002270",
+      "drift_pct": 0.09528346831826169,
+      "limit_up": 22.65,
+      "name": "华明装备",
+      "signal_price": 20.99,
       "verdict": "ok",
-      "volume_ratio": 2.08
+      "volume_ratio": 1.77
     },
     {
-      "check_price": 4.32,
-      "chg_pct": 4.1,
-      "code": "600930",
-      "drift_pct": 0.0,
-      "limit_up": 4.57,
-      "name": "华电新能",
-      "signal_price": 4.32,
+      "check_price": 4.84,
+      "chg_pct": 3.2,
+      "code": "601668",
+      "drift_pct": -0.2061855670103049,
+      "limit_up": 5.16,
+      "name": "中国建筑",
+      "signal_price": 4.85,
       "verdict": "ok",
-      "volume_ratio": 2.92
-    },
-    {
-      "check_price": 5.51,
-      "chg_pct": 1.66,
-      "code": "600582",
-      "drift_pct": -1.4311270125223625,
-      "limit_up": 5.96,
-      "name": "天地科技",
-      "signal_price": 5.59,
-      "verdict": "ok",
-      "volume_ratio": 3.49
+      "volume_ratio": 1.74
     }
   ],
   "warn_pct": 1.5
