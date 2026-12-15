@@ -1,28 +1,39 @@
 {
-  "checked_at": "2026-12-14 14:55:10",
-  "date": "2026-12-14",
+  "checked_at": "2026-12-15 14:55:13",
+  "date": "2026-12-15",
   "rows": [
     {
-      "check_price": 21.01,
-      "chg_pct": 2.04,
-      "code": "002270",
-      "drift_pct": 0.09528346831826169,
-      "limit_up": 22.65,
-      "name": "华明装备",
-      "signal_price": 20.99,
+      "check_price": 3.24,
+      "chg_pct": -0.31,
+      "code": "601818",
+      "drift_pct": 0.0,
+      "limit_up": 3.58,
+      "name": "光大银行",
+      "signal_price": 3.24,
       "verdict": "ok",
-      "volume_ratio": 1.77
+      "volume_ratio": 0.54
     },
     {
-      "check_price": 4.84,
-      "chg_pct": 3.2,
-      "code": "601668",
-      "drift_pct": -0.2061855670103049,
-      "limit_up": 5.16,
-      "name": "中国建筑",
-      "signal_price": 4.85,
+      "check_price": 48.21,
+      "chg_pct": -1.41,
+      "code": "600276",
+      "drift_pct": -0.24829298572314804,
+      "limit_up": 53.79,
+      "name": "恒瑞医药",
+      "signal_price": 48.33,
       "verdict": "ok",
-      "volume_ratio": 1.74
+      "volume_ratio": 0.95
+    },
+    {
+      "check_price": 61.53,
+      "chg_pct": 0.8,
+      "code": "603667",
+      "drift_pct": -1.2676508344030795,
+      "limit_up": 67.14,
+      "name": "五洲新春",
+      "signal_price": 62.32,
+      "verdict": "ok",
+      "volume_ratio": 2.78
     }
   ],
   "warn_pct": 1.5
