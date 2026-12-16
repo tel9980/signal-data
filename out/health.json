@@ -1,25 +1,26 @@
 {
-  "updated": "2026-12-15T14:34:47+08:00",
-  "date": "2026-12-15",
+  "updated": "2026-12-16T14:32:41+08:00",
+  "date": "2026-12-16",
   "status": "ok",
   "stage": "publish",
   "message": "",
   "warehouse": {
-    "last": "2026-12-14",
+    "last": "2026-12-15",
     "lag_days": 1,
     "stale": false
   },
   "signals": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "gate_ok": true,
     "sectors": 3,
     "picks": 3,
     "degraded": false,
     "stale": false,
     "warnings": [
-      "5 只候选当日已到涨停板，按信号价买不进，已排除"
+      "8 只候选当日已到涨停板，按信号价买不进，已排除",
+      "1 只当日涨幅 ≥7%，注意追高"
     ],
     "pattern_picks": 3,
-    "pattern_note": "扫了 5851 只、截至 2026-12-14，命中 8 只（取回踩最紧的 3 只）"
+    "pattern_note": "扫了 5851 只、截至 2026-12-15，命中 16 只（取回踩最紧的 3 只）"
   }
 }
