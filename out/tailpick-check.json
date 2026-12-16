@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-15 14:55:13",
-  "date": "2026-12-15",
+  "checked_at": "2026-12-16 14:55:04",
+  "date": "2026-12-16",
   "rows": [
     {
-      "check_price": 3.24,
-      "chg_pct": -0.31,
-      "code": "601818",
-      "drift_pct": 0.0,
-      "limit_up": 3.58,
-      "name": "光大银行",
-      "signal_price": 3.24,
+      "check_price": 112.86,
+      "chg_pct": 5.26,
+      "code": "601100",
+      "drift_pct": -0.00885975015505016,
+      "limit_up": 117.94,
+      "name": "恒立液压",
+      "signal_price": 112.87,
       "verdict": "ok",
-      "volume_ratio": 0.54
+      "volume_ratio": 1.8
     },
     {
-      "check_price": 48.21,
-      "chg_pct": -1.41,
-      "code": "600276",
-      "drift_pct": -0.24829298572314804,
-      "limit_up": 53.79,
-      "name": "恒瑞医药",
-      "signal_price": 48.33,
-      "verdict": "ok",
-      "volume_ratio": 0.95
+      "check_price": 49.78,
+      "chg_pct": 10.01,
+      "code": "002472",
+      "drift_pct": 0.3426728482160889,
+      "limit_up": 49.78,
+      "name": "双环传动",
+      "signal_price": 49.61,
+      "verdict": "sealed",
+      "volume_ratio": 2.43
     },
     {
-      "check_price": 61.53,
-      "chg_pct": 0.8,
+      "check_price": 64.22,
+      "chg_pct": 4.29,
       "code": "603667",
-      "drift_pct": -1.2676508344030795,
-      "limit_up": 67.14,
+      "drift_pct": 0.20283975659228498,
+      "limit_up": 67.74,
       "name": "五洲新春",
-      "signal_price": 62.32,
+      "signal_price": 64.09,
       "verdict": "ok",
-      "volume_ratio": 2.78
+      "volume_ratio": 1.7
     }
   ],
   "warn_pct": 1.5
