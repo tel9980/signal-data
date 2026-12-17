@@ -5,7 +5,7 @@
       "hard": true,
       "name": "江丰电子",
       "reasons": [
-        "2026-12-23 解禁 4.8% 流通盘（定向增发机构配售股份，约 26.0 亿）"
+        "2026-12-23 解禁 4.8% 流通盘（定向增发机构配售股份，约 24.3 亿）"
       ]
     },
     {
@@ -13,54 +13,46 @@
       "hard": true,
       "name": "安培龙",
       "reasons": [
-        "2026-12-21 解禁 67.5% 流通盘（首发原股东限售股份，约 50.1 亿）"
-      ]
-    },
-    {
-      "code": "601328",
-      "hard": true,
-      "name": "交通银行",
-      "reasons": [
-        "2026-12-17 解禁 50.5% 流通盘（其他类型，约 1105.7 亿）"
+        "2026-12-21 解禁 67.5% 流通盘（首发原股东限售股份，约 50.5 亿）"
       ]
     }
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "degraded": false,
   "gate": {
     "breadth_source": "local",
-    "down": 3119,
+    "down": 2645,
     "index_source": "live",
     "indices": [
       {
-        "chg": 0.04,
-        "last": 3628.94,
+        "chg": -0.16,
+        "last": 3616.36,
         "name": "上证指数"
       },
       {
-        "chg": 0.6,
-        "last": 10836.29,
+        "chg": 0.13,
+        "last": 10820.19,
         "name": "深证成指"
       },
       {
-        "chg": 1.6,
-        "last": 2366.52,
+        "chg": 0.35,
+        "last": 2367.52,
         "name": "创业板指"
       },
       {
-        "chg": 0.36,
-        "last": 6580.33,
+        "chg": -0.25,
+        "last": 6545.88,
         "name": "中证500"
       },
       {
-        "chg": 0.26,
-        "last": 6211.79,
+        "chg": 0.38,
+        "last": 6215.83,
         "name": "中证1000"
       }
     ],
     "ok": true,
     "reason": "大盘未触发大跌闸门",
-    "up": 2273
+    "up": 2632
   },
   "history": [
     {
@@ -84,37 +76,37 @@
       "pnl_pct": -8.14
     }
   ],
-  "pattern_note": "扫了 5851 只、截至 2026-12-15，命中 16 只（取回踩最紧的 3 只）",
+  "pattern_note": "扫了 5851 只、截至 2026-12-16，命中 35 只（取回踩最紧的 3 只）",
   "pattern_picks": [
     {
-      "close": 9.45,
-      "code": "603970",
-      "date": "2026-12-15",
+      "close": 6.16,
+      "code": "600138",
+      "date": "2026-12-16",
       "hold_days": 20,
-      "name": "中农立华",
-      "pullback_pct": 0.0,
-      "surge_date": "2026-12-03",
-      "surge_open": 9.45
+      "name": "中青旅",
+      "pullback_pct": 0.16,
+      "surge_date": "2026-12-10",
+      "surge_open": 6.15
     },
     {
-      "close": 4.18,
-      "code": "002178",
-      "date": "2026-12-15",
+      "close": 5.37,
+      "code": "600755",
+      "date": "2026-12-16",
       "hold_days": 20,
-      "name": "延华智能",
-      "pullback_pct": -0.24,
-      "surge_date": "2026-12-08",
-      "surge_open": 4.19
+      "name": "厦门国贸",
+      "pullback_pct": -0.19,
+      "surge_date": "2026-12-11",
+      "surge_open": 5.38
     },
     {
-      "close": 6.66,
-      "code": "603227",
-      "date": "2026-12-15",
+      "close": 8.12,
+      "code": "000524",
+      "date": "2026-12-16",
       "hold_days": 20,
-      "name": "雪峰科技",
-      "pullback_pct": 0.3,
-      "surge_date": "2026-12-03",
-      "surge_open": 6.64
+      "name": "岭南控股",
+      "pullback_pct": 0.25,
+      "surge_date": "2026-12-10",
+      "surge_open": 8.1
     }
   ],
   "pattern_publishable": false,
@@ -122,125 +114,101 @@
   "pending_sells": [],
   "picks": [
     {
-      "bar_date": "2026-12-16",
-      "buy_conditions": "多头排列 MA20 51.52>MA60 49.65 且 RSI 20-75；接近20日新高 64.09 且量比≥0.9 且 ATR≤8.0%",
+      "bar_date": "2026-12-17",
+      "buy_conditions": "多头排列 MA20 5.29>MA60 5.15 且 RSI 20-75；回踩 MA20 5.29 ±2.5% 且 MA60 上行 且 RSI≤58",
       "buy_price": null,
-      "chg_pct": 4.08,
-      "code": "603667",
-      "falsify": "收盘跌破 MA20 51.52 或 RSI>75；收盘跌破 MA20 51.52 或量比<0.9",
+      "chg_pct": -3.05,
+      "code": "600582",
+      "falsify": "收盘跌破 MA20 5.29 或 RSI>75；收盘偏离 MA20 5.29 超 2.5% 且 RSI>58",
       "hold_days": 10,
-      "name": "五洲新春",
-      "open_price": 63.27,
+      "name": "天地科技",
+      "open_price": 5.56,
       "pnl_pct": null,
-      "score": 67,
-      "sector": "",
+      "score": 66,
+      "sector": "机械行业",
       "sell_price": null,
-      "signal_id": 42,
-      "signal_price": 64.09,
+      "signal_id": 45,
+      "signal_price": 5.41,
       "signals": [
         "s1",
-        "s3"
+        "s2"
       ],
       "status": "signal",
-      "stop_loss": 58.96,
-      "suggested_shares": 100
+      "stop_loss": 5.1,
+      "suggested_shares": 3200
     },
     {
-      "bar_date": "2026-12-16",
-      "buy_conditions": "多头排列 MA20 40.52>MA60 39.71 且 RSI 20-75；接近20日新高 49.61 且量比≥0.9 且 ATR≤8.0%",
+      "bar_date": "2026-12-17",
+      "buy_conditions": "多头排列 MA20 33.31>MA60 30.21 且 RSI 20-75；回踩 MA20 33.31 ±2.5% 且 MA60 上行 且 RSI≤58",
       "buy_price": null,
-      "chg_pct": 9.64,
-      "code": "002472",
-      "falsify": "收盘跌破 MA20 40.52 或 RSI>75；收盘跌破 MA20 40.52 或量比<0.9",
+      "chg_pct": -1.94,
+      "code": "600887",
+      "falsify": "收盘跌破 MA20 33.31 或 RSI>75；收盘偏离 MA20 33.31 超 2.5% 且 RSI>58",
       "hold_days": 10,
-      "name": "双环传动",
-      "open_price": 46.92,
+      "name": "XD伊利股",
+      "open_price": 33.8,
       "pnl_pct": null,
-      "score": 67,
+      "score": 66,
       "sector": "",
       "sell_price": null,
-      "signal_id": 43,
-      "signal_price": 49.61,
+      "signal_id": 46,
+      "signal_price": 33.4,
       "signals": [
         "s1",
-        "s3"
+        "s2"
       ],
       "status": "signal",
-      "stop_loss": 45.64,
-      "suggested_shares": 200
-    },
-    {
-      "bar_date": "2026-12-16",
-      "buy_conditions": "多头排列 MA20 97.61>MA60 90.93 且 RSI 20-75；接近20日新高 112.87 且量比≥0.9 且 ATR≤8.0%",
-      "buy_price": null,
-      "chg_pct": 5.27,
-      "code": "601100",
-      "falsify": "收盘跌破 MA20 97.61 或 RSI>75；收盘跌破 MA20 97.61 或量比<0.9",
-      "hold_days": 10,
-      "name": "恒立液压",
-      "open_price": 107.0,
-      "pnl_pct": null,
-      "score": 67,
-      "sector": "",
-      "sell_price": null,
-      "signal_id": 44,
-      "signal_price": 112.87,
-      "signals": [
-        "s1",
-        "s3"
-      ],
-      "status": "signal",
-      "stop_loss": 103.84,
-      "suggested_shares": 100
+      "stop_loss": 31.73,
+      "suggested_shares": 500
     }
   ],
   "scan": {
-    "at_limit": 8,
-    "blacklisted": 3,
+    "at_limit": 5,
+    "blacklisted": 2,
     "deduped": 1,
-    "members": 392,
+    "members": 388,
     "no_bars": 0,
-    "no_signal": 272,
-    "over_exposure": 0,
+    "no_signal": 266,
+    "over_exposure": 1,
     "over_industry": 0,
-    "over_max": 100,
-    "ranked": 109,
-    "second_in_sector": 5,
+    "over_max": 103,
+    "ranked": 115,
+    "second_in_sector": 8,
     "untradable": 0
   },
   "sectors": [
     {
-      "chg": 0.65,
+      "chg": 1.15,
       "chg_live": true,
       "code": "new_dzxx",
       "continuity": 0,
       "flow_kind": "turnover",
-      "flow_yi": 1081.03,
-      "limitups": 0,
+      "flow_yi": 1158.06,
+      "limitups": 1,
       "name": "电子信息",
-      "score": 22.92
+      "score": 25.47
     },
     {
-      "chg": 0.68,
+      "chg": 0.31,
       "chg_live": true,
       "code": "new_dzqj",
       "continuity": 0,
       "flow_kind": "turnover",
-      "flow_yi": 785.33,
-      "limitups": 1,
+      "flow_yi": 779.98,
+      "limitups": 0,
       "name": "电子器件",
-      "score": 17.06
+      "score": 16.22
     },
     {
-      "chg": 1.41,
+      "chg": 0.55,
       "chg_live": true,
       "code": "new_jxhy",
       "continuity": 0,
       "flow_kind": "turnover",
-      "flow_yi": 606.73,
-      "limitups": 1,
+      "flow_yi": 609.22,
+      "limitups": 0,
       "name": "机械行业",
-      "score": 14.96
+      "score": 13.28
     }
   ],
   "stale": false,
@@ -262,52 +230,51 @@
     "win_rate": 0.0,
     "wins": 0
   },
-  "updated": "2026-12-16 14:31",
+  "updated": "2026-12-17 14:34",
   "warnings": [
-    "8 只候选当日已到涨停板，按信号价买不进，已排除",
-    "1 只当日涨幅 ≥7%，注意追高"
+    "5 只候选当日已到涨停板，按信号价买不进，已排除"
   ],
   "heat": {
-    "end": "2026-12-16",
+    "end": "2026-12-17",
     "lookback": 20,
     "hold_days": 5,
     "verdict": "近 20 日反转类占优：s4 超跌反弹 5.95%/笔（69 笔，持有 5 天）",
     "rows": [
       {
         "avg_return": 5.948726768361276,
-        "baseline_avg": -1.5681093591322586,
-        "edge_vs_baseline": 7.5168361274935345,
+        "baseline_avg": -1.194196700058453,
+        "edge_vs_baseline": 7.1429234684197285,
         "hold_days": 5,
         "strategy": "s4 超跌反弹",
         "trades": 69,
         "win_rate": 86.95652173913044
       },
       {
-        "avg_return": 2.0164752293125967,
-        "baseline_avg": -1.5681093591322586,
-        "edge_vs_baseline": 3.584584588444855,
+        "avg_return": 1.4422113043991605,
+        "baseline_avg": -1.194196700058453,
+        "edge_vs_baseline": 2.6364080044576133,
         "hold_days": 5,
         "strategy": "s2 回踩MA20",
-        "trades": 31,
-        "win_rate": 74.19354838709677
+        "trades": 29,
+        "win_rate": 68.96551724137932
       },
       {
-        "avg_return": -0.09796423445134947,
-        "baseline_avg": -1.5681093591322586,
-        "edge_vs_baseline": 1.4701451246809092,
+        "avg_return": -0.2971199941828965,
+        "baseline_avg": -1.194196700058453,
+        "edge_vs_baseline": 0.8970767058755565,
         "hold_days": 5,
         "strategy": "s1 多头排列",
-        "trades": 71,
-        "win_rate": 39.436619718309856
+        "trades": 72,
+        "win_rate": 40.27777777777778
       },
       {
-        "avg_return": -2.537091619775637,
-        "baseline_avg": -1.5681093591322586,
-        "edge_vs_baseline": -0.9689822606433782,
+        "avg_return": -2.2694588543898178,
+        "baseline_avg": -1.194196700058453,
+        "edge_vs_baseline": -1.0752621543313647,
         "hold_days": 5,
         "strategy": "s3 放量突破",
         "trades": 37,
-        "win_rate": 21.62162162162162
+        "win_rate": 24.324324324324326
       }
     ]
   }
