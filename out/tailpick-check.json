@@ -1,39 +1,28 @@
 {
-  "checked_at": "2026-12-16 14:55:04",
-  "date": "2026-12-16",
+  "checked_at": "2026-12-17 14:55:15",
+  "date": "2026-12-17",
   "rows": [
     {
-      "check_price": 112.86,
-      "chg_pct": 5.26,
-      "code": "601100",
-      "drift_pct": -0.00885975015505016,
-      "limit_up": 117.94,
-      "name": "恒立液压",
-      "signal_price": 112.87,
+      "check_price": 33.38,
+      "chg_pct": -2.0,
+      "code": "600887",
+      "drift_pct": -0.05988023952094617,
+      "limit_up": 37.47,
+      "name": "XD伊利股",
+      "signal_price": 33.4,
       "verdict": "ok",
-      "volume_ratio": 1.8
+      "volume_ratio": 0.91
     },
     {
-      "check_price": 49.78,
-      "chg_pct": 10.01,
-      "code": "002472",
-      "drift_pct": 0.3426728482160889,
-      "limit_up": 49.78,
-      "name": "双环传动",
-      "signal_price": 49.61,
-      "verdict": "sealed",
-      "volume_ratio": 2.43
-    },
-    {
-      "check_price": 64.22,
-      "chg_pct": 4.29,
-      "code": "603667",
-      "drift_pct": 0.20283975659228498,
-      "limit_up": 67.74,
-      "name": "五洲新春",
-      "signal_price": 64.09,
+      "check_price": 5.41,
+      "chg_pct": -3.05,
+      "code": "600582",
+      "drift_pct": 0.0,
+      "limit_up": 6.14,
+      "name": "天地科技",
+      "signal_price": 5.41,
       "verdict": "ok",
-      "volume_ratio": 1.7
+      "volume_ratio": 0.43
     }
   ],
   "warn_pct": 1.5
