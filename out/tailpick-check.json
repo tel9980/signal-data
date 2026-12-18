@@ -1,28 +1,39 @@
 {
-  "checked_at": "2026-12-17 14:55:15",
-  "date": "2026-12-17",
+  "checked_at": "2026-12-18 14:55:13",
+  "date": "2026-12-18",
   "rows": [
     {
-      "check_price": 33.38,
-      "chg_pct": -2.0,
-      "code": "600887",
-      "drift_pct": -0.05988023952094617,
-      "limit_up": 37.47,
-      "name": "XD伊利股",
-      "signal_price": 33.4,
+      "check_price": 25.0,
+      "chg_pct": -0.2,
+      "code": "600406",
+      "drift_pct": 0.3210272873194153,
+      "limit_up": 27.56,
+      "name": "国电南瑞",
+      "signal_price": 24.92,
       "verdict": "ok",
-      "volume_ratio": 0.91
+      "volume_ratio": 0.75
     },
     {
-      "check_price": 5.41,
-      "chg_pct": -3.05,
-      "code": "600582",
-      "drift_pct": 0.0,
-      "limit_up": 6.14,
-      "name": "天地科技",
-      "signal_price": 5.41,
+      "check_price": 76.29,
+      "chg_pct": 0.41,
+      "code": "000858",
+      "drift_pct": 0.47412090082971076,
+      "limit_up": 83.58,
+      "name": "五 粮 液",
+      "signal_price": 75.93,
       "verdict": "ok",
-      "volume_ratio": 0.43
+      "volume_ratio": 0.55
+    },
+    {
+      "check_price": 35.77,
+      "chg_pct": 0.7,
+      "code": "002415",
+      "drift_pct": 0.42111173498036414,
+      "limit_up": 39.07,
+      "name": "海康威视",
+      "signal_price": 35.62,
+      "verdict": "ok",
+      "volume_ratio": 0.68
     }
   ],
   "warn_pct": 1.5
