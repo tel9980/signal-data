@@ -152,6 +152,14 @@ jobs:
         timeout-minutes: 3
         run: python scripts/export_limits.py --out out/limits.json
 
+      # 可选增强：同花顺封板率/炸板池/连板天梯（API Key 走 Secrets，失败不影响主管线）
+      - name: 导出同花顺盘面增强（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: python scripts/export_ths_extra.py --out out/ths-extra.json
+
       # 可选增强：板块每日快照（自己攒历史，攒够才有 5/10/20 日涨跌）
       - name: 更新板块快照（可选）
         continue-on-error: true
@@ -246,6 +254,14 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python scripts/export_limits.py --out out/limits.json
+
+      # 可选增强：同花顺封板率/炸板池/连板天梯（API Key 走 Secrets，失败不影响主管线）
+      - name: 导出同花顺盘面增强（可选）
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: python scripts/export_ths_extra.py --out out/ths-extra.json
 
       # 可选增强：板块每日快照（自己攒历史，攒够才有 5/10/20 日涨跌）
       - name: 更新板块快照（可选）
