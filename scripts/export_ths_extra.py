@@ -88,19 +88,32 @@ def main() -> None:
     if not key:
         raise SystemExit("缺少 HITHINK_FINANCE_API_KEY 环境变量（不要在命令行或脚本里写 key）")
 
-    # 1) 天梯自带最新有数据的交易日，用它对齐其余三项
+    # 1) 天梯自带近期有数据的交易日列表，用它对齐其余三项。
+    #    盘中天梯会先切到当天，但涨停统计/炸板池当天数据要到收盘后才生成，
+    #    所以不能只认 date_list[0]：逐个往前试，取第一个统计已就绪的交易日。
     ladder = fetch("/api/a-share/special-data/limit-up-ladder", {}, key)
-    day = ((ladder.get("window") or {}).get("date_list") or [None])[0]
-    if not day:
+    cands = ((ladder.get("window") or {}).get("date_list") or [])
+    if not cands:
         raise RuntimeError("连板天梯未返回任何交易日，放弃本次更新")
+    log(f"  天梯候选交易日 {cands[:5]}")
+
+    # 2) 逐个候选日尝试涨停统计（当天可能尚未就绪，回退到前一完整交易日）
+    stats = None
+    day = None
+    for cand in cands[:5]:
+        try:
+            s = fetch("/api/a-share/special-data/limit-up-statistics", {"date": cand}, key, retry=2)
+            if s.get("trade_date") == cand and s.get("seal_rate") is not None:
+                stats, day = s, cand
+                break
+        except Exception as e:
+            log(f"  {cand} 涨停统计暂不可用（{str(e)[:60]}），回退前一交易日")
+    if not stats:
+        raise RuntimeError("最近 5 个候选交易日的涨停统计都取不到，放弃本次更新")
     log(f"  数据交易日 {day}")
 
+    # 3) 炸板池用同一交易日（size 上限 200，实测单日约 20 只）
     ms = str(day_ms(day))
-    # 2) 涨停强度与晋级统计（date 用 YYYY-MM-DD）
-    stats = fetch("/api/a-share/special-data/limit-up-statistics", {"date": day}, key)
-    if stats.get("trade_date") != day:
-        raise RuntimeError(f"涨停统计返回日期 {stats.get('trade_date')} != 请求 {day}")
-    # 3) 炸板池（size 上限 200，实测单日约 20 只）
     brk = fetch("/api/a-share/special-data/limit-break-pool",
                 {"date_ms": ms, "size": 200, "sort_field": "open_times", "sort_dir": "desc"}, key)
     items = []
