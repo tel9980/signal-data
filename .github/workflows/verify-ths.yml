@@ -1,0 +1,36 @@
+name: Verify THS API Key
+
+# 只验证同花顺 API Key 是否有效，不依赖行情分片。
+# Key 轮换后用这个跑一次即可，不写 out/、不影响线上数据。
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 用当前 Secret 导出一次（写到 /tmp，不碰 out/）
+        env:
+          HITHINK_FINANCE_API_KEY: ${{ secrets.HITHINK_FINANCE_API_KEY }}
+        run: |
+          if [ -z "$HITHINK_FINANCE_API_KEY" ]; then
+            echo "::error::Secret HITHINK_FINANCE_API_KEY 未设置"
+            exit 1
+          fi
+          python3 scripts/export_ths_extra.py --out /tmp/ths-extra-verify.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/ths-extra-verify.json', encoding='utf-8'))
+          print("OK updated=%s seal_rate=%s limit_up=%s break_pool=%s ladder_days=%s" % (
+              d.get('updated'), d.get('seal_rate'), d.get('limit_up'),
+              len(d.get('break_pool') or []), len((d.get('ladder') or {}).get('days') or [])))
+          assert d.get('seal_rate') is not None, "封板率缺失，疑似取数失败"
+          PY
