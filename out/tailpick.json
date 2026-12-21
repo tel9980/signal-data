@@ -13,46 +13,46 @@
       "hard": true,
       "name": "安培龙",
       "reasons": [
-        "2026-12-21 解禁 24.0% 流通盘（首发原股东限售股份，约 18.3 亿）"
+        "2026-12-21 解禁 24.0% 流通盘（首发原股东限售股份，约 16.8 亿）"
       ]
     }
   ],
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "degraded": false,
   "gate": {
     "breadth_source": "live",
-    "down": 4398,
+    "down": 1215,
     "index_source": "live",
     "indices": [
       {
-        "chg": -0.18,
-        "last": 3609.54,
+        "chg": 0.19,
+        "last": 3626.76,
         "name": "上证指数"
       },
       {
-        "chg": -0.86,
-        "last": 10720.58,
+        "chg": 1.05,
+        "last": 10835.28,
         "name": "深证成指"
       },
       {
-        "chg": -1.12,
-        "last": 2339.88,
+        "chg": 1.16,
+        "last": 2365.49,
         "name": "创业板指"
       },
       {
-        "chg": -0.92,
-        "last": 6475.85,
+        "chg": 1.49,
+        "last": 6574.34,
         "name": "中证500"
       },
       {
-        "chg": -1.12,
-        "last": 6133.73,
+        "chg": 2.12,
+        "last": 6260.31,
         "name": "中证1000"
       }
     ],
     "ok": true,
     "reason": "大盘未触发大跌闸门",
-    "up": 1539
+    "up": 4722
   },
   "history": [
     {
@@ -88,37 +88,37 @@
       "pnl_pct": -4.82
     }
   ],
-  "pattern_note": "扫了 5853 只、截至 2026-12-17，命中 37 只（取回踩最紧的 3 只）",
+  "pattern_note": "扫了 5854 只、截至 2026-12-18，命中 33 只（取回踩最紧的 3 只）",
   "pattern_picks": [
     {
-      "close": 2.62,
-      "code": "002551",
-      "date": "2026-12-17",
+      "close": 6.37,
+      "code": "000404",
+      "date": "2026-12-18",
       "hold_days": 20,
-      "name": "尚荣医疗",
+      "name": "长虹华意",
       "pullback_pct": 0.0,
-      "surge_date": "2026-12-11",
-      "surge_open": 2.62
+      "surge_date": "2026-12-08",
+      "surge_open": 6.37
     },
     {
-      "close": 6.15,
-      "code": "600138",
-      "date": "2026-12-17",
+      "close": 11.11,
+      "code": "600955",
+      "date": "2026-12-18",
       "hold_days": 20,
-      "name": "中青旅",
-      "pullback_pct": 0.0,
+      "name": "维远股份",
+      "pullback_pct": 0.09,
+      "surge_date": "2026-12-14",
+      "surge_open": 11.1
+    },
+    {
+      "close": 6.16,
+      "code": "301078",
+      "date": "2026-12-18",
+      "hold_days": 20,
+      "name": "孩子王",
+      "pullback_pct": 0.16,
       "surge_date": "2026-12-10",
       "surge_open": 6.15
-    },
-    {
-      "close": 26.62,
-      "code": "300469",
-      "date": "2026-12-17",
-      "hold_days": 20,
-      "name": "信息发展",
-      "pullback_pct": 0.04,
-      "surge_date": "2026-12-15",
-      "surge_open": 26.61
     }
   ],
   "pattern_publishable": false,
@@ -126,125 +126,125 @@
   "pending_sells": [],
   "picks": [
     {
-      "bar_date": "2026-12-18",
-      "buy_conditions": "多头排列 MA20 34.78>MA60 34.23 且 RSI 20-75；回踩 MA20 34.78 ±2.5% 且 MA60 上行 且 RSI≤58",
+      "bar_date": "2026-12-21",
+      "buy_conditions": "多头排列 MA20 98.36>MA60 93.74 且 RSI 20-75；接近20日新高 108.46 且量比≥0.9 且 ATR≤8.0%",
       "buy_price": null,
-      "chg_pct": 0.28,
-      "code": "002415",
-      "falsify": "收盘跌破 MA20 34.78 或 RSI>75；收盘偏离 MA20 34.78 超 2.5% 且 RSI>58",
+      "chg_pct": 8.79,
+      "code": "300953",
+      "falsify": "收盘跌破 MA20 98.36 或 RSI>75；收盘跌破 MA20 98.36 或量比<0.9",
       "hold_days": 10,
-      "name": "海康威视",
-      "open_price": 35.6,
+      "name": "震裕科技",
+      "open_price": 101.59,
       "pnl_pct": null,
-      "score": 66,
+      "score": 73,
       "sector": "",
       "sell_price": null,
-      "signal_id": 47,
-      "signal_price": 35.62,
+      "signal_id": 50,
+      "signal_price": 108.46,
       "signals": [
         "s1",
-        "s2"
+        "s3"
       ],
       "status": "signal",
-      "stop_loss": 34.04,
-      "suggested_shares": 500
+      "stop_loss": 99.78,
+      "suggested_shares": 100
     },
     {
-      "bar_date": "2026-12-18",
-      "buy_conditions": "多头排列 MA20 74.92>MA60 73.29 且 RSI 20-75；回踩 MA20 74.92 ±2.5% 且 MA60 上行 且 RSI≤58",
+      "bar_date": "2026-12-21",
+      "buy_conditions": "多头排列 MA20 75.06>MA60 73.38 且 RSI 20-75；回踩 MA20 75.06 ±2.5% 且 MA60 上行 且 RSI≤58",
       "buy_price": null,
-      "chg_pct": -0.07,
+      "chg_pct": -1.37,
       "code": "000858",
-      "falsify": "收盘跌破 MA20 74.92 或 RSI>75；收盘偏离 MA20 74.92 超 2.5% 且 RSI>58",
+      "falsify": "收盘跌破 MA20 75.06 或 RSI>75；收盘偏离 MA20 75.06 超 2.5% 且 RSI>58",
       "hold_days": 10,
       "name": "五 粮 液",
-      "open_price": 76.03,
+      "open_price": 76.15,
       "pnl_pct": null,
-      "score": 66,
+      "score": 69,
       "sector": "",
       "sell_price": null,
-      "signal_id": 48,
-      "signal_price": 75.93,
+      "signal_id": 51,
+      "signal_price": 75.11,
       "signals": [
         "s1",
         "s2"
       ],
       "status": "signal",
-      "stop_loss": 72.76,
+      "stop_loss": 71.96,
       "suggested_shares": 200
     },
     {
-      "bar_date": "2026-12-18",
-      "buy_conditions": "多头排列 MA20 24.77>MA60 23.70 且 RSI 20-75；回踩 MA20 24.77 ±2.5% 且 MA60 上行 且 RSI≤58",
+      "bar_date": "2026-12-21",
+      "buy_conditions": "多头排列 MA20 13.51>MA60 13.39 且 RSI 20-75；接近20日新高 14.84 且量比≥0.9 且 ATR≤8.0%",
       "buy_price": null,
-      "chg_pct": -0.52,
-      "code": "600406",
-      "falsify": "收盘跌破 MA20 24.77 或 RSI>75；收盘偏离 MA20 24.77 超 2.5% 且 RSI>58",
+      "chg_pct": 6.76,
+      "code": "000948",
+      "falsify": "收盘跌破 MA20 13.51 或 RSI>75；收盘跌破 MA20 13.51 或量比<0.9",
       "hold_days": 10,
-      "name": "国电南瑞",
-      "open_price": 25.1,
+      "name": "南天信息",
+      "open_price": 14.1,
       "pnl_pct": null,
-      "score": 66,
-      "sector": "",
+      "score": 67,
+      "sector": "计算机",
       "sell_price": null,
-      "signal_id": 49,
-      "signal_price": 24.92,
+      "signal_id": 52,
+      "signal_price": 14.84,
       "signals": [
         "s1",
-        "s2"
+        "s3"
       ],
       "status": "signal",
-      "stop_loss": 23.96,
-      "suggested_shares": 600
+      "stop_loss": 13.65,
+      "suggested_shares": 800
     }
   ],
   "scan": {
-    "at_limit": 11,
+    "at_limit": 21,
     "blacklisted": 2,
-    "deduped": 1,
-    "members": 360,
+    "deduped": 0,
+    "members": 374,
     "no_bars": 0,
-    "no_signal": 234,
+    "no_signal": 228,
     "over_exposure": 0,
     "over_industry": 0,
-    "over_max": 103,
-    "ranked": 113,
-    "second_in_sector": 6,
+    "over_max": 104,
+    "ranked": 123,
+    "second_in_sector": 16,
     "untradable": 0
   },
   "sectors": [
     {
-      "chg": 0.93,
+      "chg": 6.85,
       "chg_live": true,
-      "code": "BK0428",
+      "code": "BK0737",
       "continuity": 0,
       "flow_kind": "net",
-      "flow_yi": 10.87,
-      "limitups": 4,
-      "name": "电力",
-      "score": 19.29
+      "flow_yi": 51.28,
+      "limitups": 12,
+      "name": "软件开发",
+      "score": 75.34
     },
     {
-      "chg": -0.9,
+      "chg": 5.33,
       "chg_live": true,
-      "code": "BK1036",
-      "continuity": 4,
+      "code": "BK1207",
+      "continuity": 1,
       "flow_kind": "net",
-      "flow_yi": 4.09,
+      "flow_yi": 104.8,
       "limitups": 3,
-      "name": "半导体",
-      "score": 17.24
+      "name": "计算机",
+      "score": 65.06
     },
     {
-      "chg": 0.24,
+      "chg": 4.48,
       "chg_live": true,
-      "code": "BK1258",
-      "continuity": 2,
+      "code": "BK1238",
+      "continuity": 1,
       "flow_kind": "net",
-      "flow_yi": 1.19,
+      "flow_yi": 29.72,
       "limitups": 2,
-      "name": "饲料",
-      "score": 11.08
+      "name": "IT服务Ⅱ",
+      "score": 49.82
     }
   ],
   "stale": false,
@@ -266,47 +266,48 @@
     "win_rate": 0.0,
     "wins": 0
   },
-  "updated": "2026-12-18 14:31",
+  "updated": "2026-12-21 14:58",
   "warnings": [
-    "11 只候选当日已到涨停板，按信号价买不进，已排除"
+    "21 只候选当日已到涨停板，按信号价买不进，已排除",
+    "1 只当日涨幅 ≥7%，注意追高"
   ],
   "heat": {
-    "end": "2026-12-18",
+    "end": "2026-12-21",
     "lookback": 20,
     "hold_days": 5,
-    "verdict": "近 20 日反转类占优：s4 超跌反弹 5.95%/笔（69 笔，持有 5 天）",
+    "verdict": "近 20 日反转类占优：s4 超跌反弹 6.26%/笔（69 笔，持有 5 天）",
     "rows": [
       {
-        "avg_return": 5.948726768361276,
-        "baseline_avg": -0.8187471185040189,
-        "edge_vs_baseline": 6.767473886865295,
+        "avg_return": 6.260925018898474,
+        "baseline_avg": -0.29930135686319037,
+        "edge_vs_baseline": 6.560226375761665,
         "hold_days": 5,
         "strategy": "s4 超跌反弹",
         "trades": 69,
-        "win_rate": 86.95652173913044
+        "win_rate": 88.40579710144928
       },
       {
-        "avg_return": 0.9883031551472374,
-        "baseline_avg": -0.8187471185040189,
-        "edge_vs_baseline": 1.8070502736512564,
+        "avg_return": 0.23147019760865764,
+        "baseline_avg": -0.29930135686319037,
+        "edge_vs_baseline": 0.530771554471848,
         "hold_days": 5,
         "strategy": "s2 回踩MA20",
-        "trades": 26,
-        "win_rate": 61.53846153846154
+        "trades": 29,
+        "win_rate": 55.172413793103445
       },
       {
-        "avg_return": -0.3675673726946646,
-        "baseline_avg": -0.8187471185040189,
-        "edge_vs_baseline": 0.4511797458093543,
+        "avg_return": -0.4614560528667925,
+        "baseline_avg": -0.29930135686319037,
+        "edge_vs_baseline": -0.1621546960036021,
         "hold_days": 5,
         "strategy": "s1 多头排列",
-        "trades": 74,
-        "win_rate": 37.83783783783784
+        "trades": 75,
+        "win_rate": 36.0
       },
       {
-        "avg_return": -2.2566057243459645,
-        "baseline_avg": -0.8187471185040189,
-        "edge_vs_baseline": -1.4378586058419456,
+        "avg_return": -2.098439785383092,
+        "baseline_avg": -0.29930135686319037,
+        "edge_vs_baseline": -1.7991384285199015,
         "hold_days": 5,
         "strategy": "s3 放量突破",
         "trades": 39,
