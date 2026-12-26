@@ -1,0 +1,22 @@
+{
+ "generated_at_utc": "2026-12-26T09:01:00+00:00",
+ "eltdx_version": "3.3.5",
+ "markets": [
+  "sz",
+  "sh",
+  "bj"
+ ],
+ "universe": 5589,
+ "quotes_ok": 5583,
+ "at": "2026-12-26 17:01",
+ "up": 735,
+ "down": 4787,
+ "flat": 61,
+ "avg_chg": -3.03,
+ "indices_ok": 4,
+ "gate": {
+  "ok": true,
+  "reason": "ok"
+ },
+ "duration_s": 38.3
+}
