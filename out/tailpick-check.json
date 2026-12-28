@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-24 14:55:03",
-  "date": "2026-12-24",
+  "checked_at": "2026-12-28 14:57:28",
+  "date": "2026-12-28",
   "rows": [
     {
-      "check_price": 7.45,
-      "chg_pct": 3.91,
-      "code": "002406",
-      "drift_pct": 0.811907983761847,
-      "limit_up": 7.89,
-      "name": "远东传动",
-      "signal_price": 7.39,
+      "check_price": 24.85,
+      "chg_pct": 1.3,
+      "code": "600406",
+      "drift_pct": 0.04025764895330742,
+      "limit_up": 26.98,
+      "name": "国电南瑞",
+      "signal_price": 24.84,
       "verdict": "ok",
-      "volume_ratio": 1.87
+      "volume_ratio": 0.88
     },
     {
-      "check_price": 60.25,
-      "chg_pct": 4.04,
-      "code": "300124",
-      "drift_pct": -0.2483443708609248,
-      "limit_up": 69.49,
-      "name": "汇川技术",
-      "signal_price": 60.4,
+      "check_price": 91.27,
+      "chg_pct": 5.32,
+      "code": "301261",
+      "drift_pct": 0.0767543859649048,
+      "limit_up": 103.99,
+      "name": "恒工精密",
+      "signal_price": 91.2,
       "verdict": "ok",
-      "volume_ratio": 1.9
+      "volume_ratio": 1.67
     },
     {
-      "check_price": 61.62,
-      "chg_pct": 9.98,
-      "code": "300503",
-      "drift_pct": 0.01623113130984907,
-      "limit_up": 67.24,
-      "name": "昊志机电",
-      "signal_price": 61.61,
+      "check_price": 17.6,
+      "chg_pct": 1.09,
+      "code": "002439",
+      "drift_pct": -0.05678591709254975,
+      "limit_up": 19.15,
+      "name": "启明星辰",
+      "signal_price": 17.61,
       "verdict": "ok",
-      "volume_ratio": 1.64
+      "volume_ratio": 2.78
     }
   ],
   "warn_pct": 1.5
