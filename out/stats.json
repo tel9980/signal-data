@@ -1,33 +1,33 @@
 {
- "generated_at_utc": "2026-12-28T03:49:47+00:00",
+ "generated_at_utc": "2026-12-29T03:52:10+00:00",
  "eltdx_version": "3.3.5",
  "mode": "merge",
  "shards": 3,
- "at": "2026-12-28 11:45",
+ "at": "2026-12-29 11:45",
  "markets": [
   "bj",
   "sh",
   "sz"
  ],
- "universe": 5575,
- "quotes_ok": 5575,
- "signals_ok": 5575,
- "daily_ok": 5575,
- "flow_ok": 5215,
+ "universe": 5576,
+ "quotes_ok": 5576,
+ "signals_ok": 5576,
+ "daily_ok": 5576,
+ "flow_ok": 5216,
  "indices_ok": 4,
- "up": 2266,
- "down": 3137,
- "flat": 172,
- "avg_chg": -0.14,
+ "up": 3438,
+ "down": 1990,
+ "flat": 148,
+ "avg_chg": 0.91,
  "momentum": {
-  "季末拉升": 68,
-  "放量上攻": 32,
-  "创一年新高": 4,
-  "主力大买": 72
+  "季末拉升": 83,
+  "放量上攻": 30,
+  "创一年新高": 6,
+  "主力大买": 115
  },
  "gate": {
   "ok": true,
   "reason": "ok"
  },
- "duration_s": 30.0
+ "duration_s": 27.7
 }

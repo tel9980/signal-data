@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-28 11:45",
+ "updated": "2026-12-29 11:45",
  "items": [
   {
    "name": "上证指数",
    "code": "sh000001",
-   "last": 3554.36,
-   "chg": -0.1,
-   "from_high": -16.5
+   "last": 3562.14,
+   "chg": 0.24,
+   "from_high": -16.4
   },
   {
    "name": "创业板指",
    "code": "sz399006",
-   "last": 2199.78,
-   "chg": 0.48,
-   "from_high": -49.8
+   "last": 2216.87,
+   "chg": 1.02,
+   "from_high": -49.4
   },
   {
    "name": "科创 50",
    "code": "sh000688",
-   "last": 1227.82,
-   "chg": -0.55,
-   "from_high": -45.6
+   "last": 1234.46,
+   "chg": 1.85,
+   "from_high": -45.3
   },
   {
    "name": "北证 50",
    "code": "bj899050",
-   "last": 776.39,
-   "chg": 1.03,
-   "from_high": -51.9
+   "last": 773.76,
+   "chg": 0.59,
+   "from_high": -52.1
   }
  ]
 }
