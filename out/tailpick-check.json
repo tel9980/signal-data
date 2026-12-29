@@ -1,39 +1,39 @@
 {
-  "checked_at": "2026-12-28 14:57:28",
-  "date": "2026-12-28",
+  "checked_at": "2026-12-29 14:57:57",
+  "date": "2026-12-29",
   "rows": [
     {
-      "check_price": 24.85,
-      "chg_pct": 1.3,
-      "code": "600406",
-      "drift_pct": 0.04025764895330742,
-      "limit_up": 26.98,
-      "name": "国电南瑞",
-      "signal_price": 24.84,
+      "check_price": 12.14,
+      "chg_pct": 0.5,
+      "code": "000001",
+      "drift_pct": 0.0,
+      "limit_up": 13.29,
+      "name": "平安银行",
+      "signal_price": 12.14,
       "verdict": "ok",
-      "volume_ratio": 0.88
+      "volume_ratio": 1.25
     },
     {
-      "check_price": 91.27,
-      "chg_pct": 5.32,
-      "code": "301261",
-      "drift_pct": 0.0767543859649048,
-      "limit_up": 103.99,
-      "name": "恒工精密",
-      "signal_price": 91.2,
+      "check_price": 36.32,
+      "chg_pct": 2.28,
+      "code": "002142",
+      "drift_pct": 0.0,
+      "limit_up": 39.06,
+      "name": "宁波银行",
+      "signal_price": 36.32,
       "verdict": "ok",
-      "volume_ratio": 1.67
+      "volume_ratio": 2.02
     },
     {
-      "check_price": 17.6,
-      "chg_pct": 1.09,
-      "code": "002439",
-      "drift_pct": -0.05678591709254975,
-      "limit_up": 19.15,
-      "name": "启明星辰",
-      "signal_price": 17.61,
+      "check_price": 6.87,
+      "chg_pct": -0.43,
+      "code": "601766",
+      "drift_pct": -0.14534883720929923,
+      "limit_up": 7.59,
+      "name": "中国中车",
+      "signal_price": 6.88,
       "verdict": "ok",
-      "volume_ratio": 2.78
+      "volume_ratio": 0.94
     }
   ],
   "warn_pct": 1.5
